@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="gold-obsidian">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#08080a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="روضةٌ">
+  <meta name="description" content="روضةٌ: منصة إسلامية شاملة للقرآن الكريم، الأذكار، الأحاديث النبوية، مواقيت الصلاة، الإذاعات الإسلامية، الرقية الشرعية، الخلفيات، والبث المباشر للحرمين الشريفين.">
+  <title>روضةٌ | القرآن الكريم والأذكار والأحاديث ومواقيت الصلاة</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Hero Status Banner -->
+    <header class="hero-banner">
+      <div class="status-row">
+        <div class="clock-block">
+          <div class="live-clock" id="liveClock">--:--:--</div>
+          <div class="live-date" id="liveDate">...</div>
+        </div>
+        <button type="button" class="theme-trigger" id="themeBtn" aria-label="تغيير ألوان التطبيق">
+          <span>◐</span>
+          <span>الألوان</span>
+        </button>
+      </div>
+
+      <div class="brand-center">
+        <h1 class="brand-title" id="brandHome" tabindex="0" role="button" aria-label="العودة إلى الرئيسية">روضةٌ</h1>
+        <p class="brand-sub">القرآن الكريم • الأذكار • الأحاديث • مواقيت الصلاة</p>
+      </div>
+
+      <div class="next-prayer-bar">
+        <button type="button" class="next-prayer-pill" id="nextPrayerBtn" aria-label="الانتقال إلى مواقيت الصلاة">
+          <span class="np-label" id="npLabel">الصلاة القادمة</span>
+          <span class="np-countdown" id="npCountdown">--:--:--</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Sub-view Navigation -->
+    <nav class="section-nav" id="sectionNav" aria-label="التنقل بين الأقسام" hidden>
+      <div class="section-nav-top">
+        <button type="button" class="nav-home-btn" id="navHomeBtn">← الرئيسية</button>
+        <span class="section-title-active" id="activeSectionTitle"></span>
+      </div>
+      <div class="pill-switcher" id="pillSwitcher"></div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="mainContent">
+      <!-- HOME VIEW -->
+      <div id="view-home">
+        <aside class="waqf-card" id="waqfCard" role="button" tabindex="0" aria-label="عرض دعاء جديد للوقف">
+          <div class="waqf-title" id="waqfTitle">وقف لـ حسن بن علي السعدي رحمه الله</div>
+          <div class="waqf-dua" id="waqfDua">اللهم اغفر له وارحمه واجعلها صدقة جارية له</div>
+          <div class="waqf-hint">اضغط لتبديل الدعاء</div>
+        </aside>
+
+        <section class="tasbeeh-bar" aria-label="عداد الاستغفار">
+          <div class="tasbeeh-info">
+            <div class="tasbeeh-label">عداد الاستغفار</div>
+            <div class="tasbeeh-sub" id="tasbeehPhrase">أستغفر الله العظيم وأتوب إليه</div>
+          </div>
+          <div class="tasbeeh-controls">
+            <button type="button" class="tasbeeh-btn" id="tasbeehBtn" aria-label="زيادة عداد الاستغفار">0</button>
+            <button type="button" class="tasbeeh-reset" id="tasbeehReset" title="تصفير العداد" aria-label="تصفير عداد الاستغفار">↺</button>
+          </div>
+        </section>
+
+        <!-- Symmetric 2×4 Grid — zero empty cells on any screen -->
+        <section class="sections-grid" aria-label="الأقسام الرئيسية">
+          <button type="button" class="section-card card-quran" data-open="quran">
+            <svg class="card-art" viewBox="0 0 320 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <circle cx="52" cy="70" r="46" fill="none" stroke="#d4af5f" stroke-width="1.2"/>
+              <rect x="20" y="38" width="64" height="64" fill="none" stroke="#d4af5f" stroke-width="1" transform="rotate(45 52 70)"/>
+              <circle cx="52" cy="70" r="22" fill="none" stroke="#d4af5f" stroke-width="0.9"/>
+            </svg>
+            <div class="card-content">
+              <div class="card-title">القرآن الكريم</div>
+              <div class="card-desc">114 سورة • قراءة واستماع</div>
+            </div>
+          </button>
+
+          <button type="button" class="section-card card-adhkar" data-open="adhkar">
+            <svg class="card-art" viewBox="0 0 320 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <path d="M0 118 Q70 72 140 105 T320 96 V140 H0 Z" fill="rgba(212,175,95,0.22)"/>
+              <path d="M56 30 A18 18 0 1 0 74 52 A14 14 0 1 1 56 30 Z" fill="#d4af5f"/>
+            </svg>
+            <div class="card-content">
+              <div class="card-title">الأذكار</div>
+              <div class="card-desc">الصباح والمساء والنوم بعدّاد</div>
+            </div>
+          </button>
+
+          <button type="button" class="section-card card-hadith" data-open="hadith">
+            <svg class="card-art" viewBox="0 0 320 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <path d="M18 140 V62 C18 32 42 18 58 10 C74 18 98 32 98 62 V140" fill="none" stroke="#d4af5f" stroke-width="1.2"/>
+              <path d="M40 140 V70 C40 48 52 38 62 32 C72 38 84 48 84 70 V140" fill="none" stroke="#d4af5f" stroke-width="0.9"/>
+            </svg>
+            <div class="card-content">
+              <div class="card-title">الأحاديث النبوية</div>
+              <div class="card-desc">5 أبواب • بحث ومشاركة</div>
+            </div>
+          </button>
+
+          <button type="button" class="section-card card-prayer" data-open="prayer">
+            <svg class="card-art" viewBox="0 0 320 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <path d="M42 140 V92 L52 72 L62 92 V140" fill="none" stroke="#d4af5f" stroke-width="1.2"/>
+              <path d="M16 140 V106 C16 86 38 80 52 80 C66 80 88 86 88 106 V140" fill="rgba(212,175,95,0.12)"/>
+              <circle cx="96" cy="34" r="10" fill="none" stroke="#d4af5f" stroke-width="1"/>
+            </svg>
+            <div class="card-content">
+              <div class="card-title">مواقيت الصلاة</div>
+              <div class="card-desc">16 مدينة • حساب فلكي دقيق</div>
+            </div>
+          </button>
+
+          <button type="button" class="section-card card-radio" data-open="radio">
+            <svg class="card-art" viewBox="0 0 320 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <circle cx="52" cy="72" r="12" fill="#d4af5f"/>
+              <circle cx="52" cy="72" r="26" fill="none" stroke="#d4af5f" stroke-width="1.2"/>
+              <circle cx="52" cy="72" r="42" fill="none" stroke="#d4af5f" stroke-width="0.9"/>
+              <circle cx="52" cy="72" r="58" fill="none" stroke="#d4af5f" stroke-width="0.6"/>
+            </svg>
+            <div class="card-content">
+              <div class="card-title">إذاعات إسلامية</div>
+              <div class="card-desc">6 محطات بث مباشر</div>
+            </div>
+          </button>
+
+          <button type="button" class="section-card card-live" data-open="live">
+            <svg class="card-art" viewBox="0 0 320 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect x="28" y="42" width="52" height="62" fill="rgba(212,175,95,0.16)" stroke="#d4af5f" stroke-width="1.3"/>
+              <line x1="28" y1="58" x2="80" y2="58" stroke="#d4af5f" stroke-width="2.4"/>
+              <circle cx="54" cy="24" r="3.5" fill="#52b788"/>
+            </svg>
+            <div class="card-content">
+              <div class="card-title">بث مباشر للحرمين</div>
+              <div class="card-desc">مكة والمدينة على مدار الساعة</div>
+            </div>
+          </button>
+
+          <button type="button" class="section-card card-ruqyah" data-open="ruqyah">
+            <svg class="card-art" viewBox="0 0 320 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <path d="M54 22 L90 36 V70 C90 96 74 114 54 124 C34 114 18 96 18 70 V36 Z" fill="rgba(212,175,95,0.12)" stroke="#d4af5f" stroke-width="1.3"/>
+              <path d="M54 46 L68 52 V68 C68 82 62 91 54 96 C46 91 40 82 40 68 V52 Z" fill="none" stroke="#d4af5f" stroke-width="0.9"/>
+            </svg>
+            <div class="card-content">
+              <div class="card-title">الرقية الشرعية</div>
+              <div class="card-desc">10 تلاوات كاملة ومطوّلة</div>
+            </div>
+          </button>
+
+          <button type="button" class="section-card card-walls" data-open="wallpapers">
+            <svg class="card-art" viewBox="0 0 320 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect x="24" y="26" width="58" height="88" rx="8" fill="none" stroke="#d4af5f" stroke-width="1.2"/>
+              <path d="M24 94 L42 74 L58 88 L70 78 L82 92 V114 H24 Z" fill="rgba(212,175,95,0.22)"/>
+              <circle cx="42" cy="48" r="6" fill="#d4af5f"/>
+            </svg>
+            <div class="card-content">
+              <div class="card-title">خلفيات</div>
+              <div class="card-desc">6 تصاميم عالية الدقة للحفظ</div>
+            </div>
+          </button>
+        </section>
+
+        <section class="stats-card" aria-label="إحصائياتك المحلية">
+          <div class="stat-item">
+            <div class="stat-label">إجمالي تسبيحاتك</div>
+            <div class="stat-value" id="totalTasbeehStat">0</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">زياراتك للروضة</div>
+            <div class="stat-value" id="visitsStat">1</div>
+          </div>
+        </section>
+
+        <div class="share-row">
+          <button type="button" class="btn-primary" id="shareWaqfBtn">مشاركة الوقف</button>
+        </div>
+      </div>
+
+      <!-- QURAN VIEW -->
+      <section id="view-quran" class="panel" hidden aria-label="القرآن الكريم">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">القرآن الكريم</h2>
+            <p class="panel-subtitle">تصفّح جميع السور الـ 114 بالرسم العثماني مع التلاوة الصوتية وحفظ آخر موضع</p>
+          </div>
+          <button type="button" class="btn-secondary" id="quranToggleOpts">خيارات العرض</button>
+        </div>
+
+        <div class="quran-tip" id="quranTip">
+          <span>يمكنك تغيير حجم الخط وخلفية المصحف ولون الآيات وحفظ آخر سورة قرأتها من هنا.</span>
+          <button type="button" id="quranTipDismiss">حسناً</button>
+        </div>
+
+        <div class="quran-toolbar">
+          <select class="control-select" id="surahSelect" aria-label="اختر السورة"></select>
+          <select class="control-select" id="reciterSelect" aria-label="اختر القارئ"></select>
+          <button type="button" class="btn-secondary" id="quranBookmarkBtn">حفظ الموضع</button>
+        </div>
+
+        <div class="quran-toolbar">
+          <input type="search" class="control-input" id="quranSearchInput" placeholder="ابحث في آيات السورة الحالية..." aria-label="بحث في الآيات">
+        </div>
+
+        <div class="quran-options" id="quranOptions" hidden>
+          <div class="opt-group">
+            <label>خلفية الصفحة</label>
+            <div class="bg-chip-row" id="mushafBgChips"></div>
+          </div>
+          <div class="opt-group">
+            <label>لون الآيات</label>
+            <div class="swatch-row" id="verseColorDots"></div>
+          </div>
+          <div class="opt-group">
+            <label>حجم الخط (<span id="quranSizeLabel">1.55</span>)</label>
+            <div class="bg-chip-row">
+              <button type="button" class="btn-secondary" id="fontDecBtn">أ−</button>
+              <button type="button" class="btn-secondary" id="fontIncBtn">أ+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="quran-audio-bar">
+          <span id="quranAudioLabel" style="font-size:0.88rem;color:var(--accent-strong);font-weight:700;">استمع للسورة</span>
+          <audio id="quranAudio" controls preload="none"></audio>
+        </div>
+
+        <article class="mushaf-sheet mushaf-black" id="mushafSheet">
+          <div class="mushaf-header">
+            <h3 class="mushaf-surah-name" id="mushafSurahName">سورة الفاتحة</h3>
+            <div class="mushaf-meta" id="mushafMeta">مكية • 7 آيات</div>
+          </div>
+          <div class="mushaf-bismillah" id="mushafBismillah" hidden>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+          <div class="mushaf-text" id="mushafText">جاري تحميل السورة...</div>
+          <div class="mushaf-nav-bottom">
+            <button type="button" class="btn-secondary" id="prevSurahBtn">السورة السابقة →</button>
+            <button type="button" class="btn-secondary" id="nextSurahBtn">← السورة التالية</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- ADHKAR VIEW -->
+      <section id="view-adhkar" class="panel" hidden aria-label="الأذكار">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">الأذكار</h2>
+            <p class="panel-subtitle">اختر باب الأذكار واضغط على العدّاد عند كل ذِكر، أو استمع إليه</p>
+          </div>
+          <button type="button" class="btn-secondary" id="resetAdhkarBtn">↺ إعادة العدادات</button>
+        </div>
+        <div class="adhkar-cats-grid" id="adhkarCatsGrid"></div>
+        <div id="adhkarList"></div>
+      </section>
+
+      <!-- HADITH VIEW -->
+      <section id="view-hadith" class="panel" hidden aria-label="الأحاديث النبوية">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">الأحاديث النبوية</h2>
+            <p class="panel-subtitle">مختارات صحيحة وموثقة قابلة للبحث والنسخ والمشاركة</p>
+          </div>
+        </div>
+        <div class="hadith-tabs" id="hadithTabs"></div>
+        <div style="margin-bottom:14px;">
+          <input type="search" class="control-input" id="hadithSearch" placeholder="ابحث داخل الأحاديث النبوية..." aria-label="بحث في الأحاديث">
+        </div>
+        <div id="hadithList"></div>
+      </section>
+
+      <!-- PRAYER TIMES VIEW -->
+      <section id="view-prayer" class="panel" hidden aria-label="مواقيت الصلاة">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">مواقيت الصلاة</h2>
+            <p class="panel-subtitle" id="prayerMethodDesc">حساب فلكي دقيق يعمل حتى بدون إنترنت</p>
+          </div>
+          <button type="button" class="btn-secondary" id="gpsBtn">تحديد موقعي</button>
+        </div>
+
+        <div class="prayer-controls">
+          <select class="control-select" id="citySelect" aria-label="اختر المدينة"></select>
+          <select class="control-select" id="methodSelect" aria-label="طريقة الحساب"></select>
+          <select class="control-select" id="asrSelect" aria-label="مذهب صلاة العصر">
+            <option value="shafi">العصر: مذهب الجمهور</option>
+            <option value="hanafi">العصر: المذهب الحنفي</option>
+          </select>
+        </div>
+
+        <div class="prayer-next-box">
+          <div class="pn-name" id="pnViewName">الصلاة القادمة</div>
+          <div class="pn-timer" id="pnViewTimer">--:--:--</div>
+        </div>
+
+        <div class="prayers-grid" id="prayersGrid"></div>
+      </section>
+
+      <!-- RADIO VIEW -->
+      <section id="view-radio" class="panel" hidden aria-label="إذاعات إسلامية">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">إذاعات إسلامية مباشرة</h2>
+            <p class="panel-subtitle">6 محطات متواصلة عبر روابط بث آمنة ومباشرة</p>
+          </div>
+        </div>
+        <div class="player-bar">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="eq-indicator" id="radioEq"><span></span><span></span><span></span></div>
+            <div>
+              <div id="radioNowTitle" style="font-weight:700;">اختر إذاعة للبدء</div>
+              <div id="radioNowStatus" style="font-size:0.82rem;color:var(--text-muted);">متوقف</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn-primary" id="radioQuickPlay">▶ تشغيل</button>
+            <button type="button" class="btn-secondary" id="radioStopBtn" disabled>■ إيقاف</button>
+          </div>
+        </div>
+        <audio id="radioAudio" preload="none"></audio>
+        <div class="radio-grid" id="radioGrid"></div>
+      </section>
+
+      <!-- LIVE HARAM TV VIEW -->
+      <section id="view-live" class="panel" hidden aria-label="بث مباشر للحرمين">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">بث مباشر للحرمين الشريفين</h2>
+            <p class="panel-subtitle">قناة القرآن الكريم من مكة المكرمة وقناة السنة النبوية من المدينة المنورة</p>
+          </div>
+        </div>
+        <div class="channel-tabs" id="channelTabs"></div>
+        <div class="video-frame">
+          <video id="tvVideo" playsinline poster="assets/haram-poster.jpg"></video>
+          <div class="video-overlay" id="tvOverlay">
+            <button type="button" class="play-circle" id="tvOverlayPlay" aria-label="تشغيل البث المباشر">▶</button>
+            <div class="overlay-caption" id="tvOverlayCaption">قناة القرآن الكريم • المسجد الحرام</div>
+          </div>
+        </div>
+        <div class="player-bar">
+          <div>
+            <div id="tvStatusTitle" style="font-weight:700;">قناة القرآن الكريم</div>
+            <div id="tvStatusSub" style="font-size:0.82rem;color:var(--text-muted);">بث مباشر من المسجد الحرام — مكة المكرمة</div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn-primary" id="tvPlayBtn">▶ تشغيل البث</button>
+            <button type="button" class="btn-secondary" id="tvStopBtn" disabled>■ إيقاف</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- RUQYAH VIEW -->
+      <section id="view-ruqyah" class="panel" hidden aria-label="الرقية الشرعية">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">الرقية الشرعية الصوتية</h2>
+            <p class="panel-subtitle">10 تلاوات كاملة ومختارة بأصوات كبار القراء</p>
+          </div>
+        </div>
+        <div class="ruqyah-player">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <div>
+              <div id="ruqyahNowTitle" style="font-weight:700;">اختر تلاوة للبدء</div>
+              <div id="ruqyahNowReciter" style="font-size:0.84rem;color:var(--text-muted);">الرقية الشرعية</div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn-secondary" id="ruqyahLoopBtn">↻ تكرار</button>
+              <button type="button" class="btn-secondary" id="ruqyahStopBtn" disabled>■ إيقاف</button>
+            </div>
+          </div>
+          <div class="ruqyah-seek-row">
+            <input type="range" id="ruqyahSeek" min="0" max="100" value="0" aria-label="شريط التقدم">
+            <span class="time-label" id="ruqyahTime">0:00 / 0:00</span>
+          </div>
+        </div>
+        <audio id="ruqyahAudio" preload="none"></audio>
+        <div class="ruqyah-grid" id="ruqyahGrid"></div>
+      </section>
+
+      <!-- WALLPAPERS VIEW -->
+      <section id="view-wallpapers" class="panel" hidden aria-label="خلفيات إسلامية">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">خلفيات إسلامية</h2>
+            <p class="panel-subtitle">6 تصاميم عمودية عالية الدقة للجوال — اضغط للمعاينة أو الحفظ</p>
+          </div>
+        </div>
+        <div class="walls-grid" id="wallsGrid"></div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="footer-waqf">وقف لـ حسن بن علي السعدي رحمه الله</div>
+      <div>اللهم اغفر له وارحمه واجعلها صدقة جارية له</div>
+      <div class="footer-note">نسخة مستقلة ومحسّنة من روضةٌ • تدعم التثبيت كتطبيق (PWA)</div>
+    </footer>
+  </div>
+
+  <!-- Theme Selector Modal -->
+  <div class="modal-backdrop" id="themeModal" hidden role="dialog" aria-modal="true" aria-labelledby="themeModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="themeModalTitle">ألوان التطبيق</h3>
+        <button type="button" class="modal-close" id="themeModalClose" aria-label="إغلاق">×</button>
+      </div>
+      <div class="themes-list" id="themesList"></div>
+    </div>
+  </div>
+
+  <!-- Wallpaper Lightbox Modal -->
+  <div class="modal-backdrop" id="wallModal" hidden role="dialog" aria-modal="true" aria-labelledby="wallModalTitle">
+    <div class="modal-card lightbox-card">
+      <div class="modal-header" style="width:100%;margin-bottom:0;">
+        <h3 class="modal-title" id="wallModalTitle">معاينة الخلفية</h3>
+        <button type="button" class="modal-close" id="wallModalClose" aria-label="إغلاق">×</button>
+      </div>
+      <img class="lightbox-img" id="wallModalImg" src="" alt="معاينة الخلفية">
+      <div class="lightbox-actions">
+        <a class="btn-primary" id="wallDownloadBtn" download>حفظ الخلفية</a>
+        <button type="button" class="btn-secondary" id="wallModalClose2">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js" defer></script>
+  <script src="js/data.js"></script>
+  <script src="js/prayer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

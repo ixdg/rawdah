@@ -1,0 +1,27 @@
+{
+  "name": "روضةٌ | القرآن الكريم والأذكار ومواقيت الصلاة",
+  "short_name": "روضةٌ",
+  "description": "تطبيق إسلامي شامل للقرآن الكريم، الأذكار، الأحاديث النبوية، مواقيت الصلاة، الإذاعات الإسلامية، والبث المباشر للحرمين الشريفين.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
