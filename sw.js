@@ -1,7 +1,7 @@
 /* رَوْضَةٌ — عامل الخدمة: الهيكل الخفيف أولًا، والصوت والبيانات عند الطلب */
 "use strict";
 
-var CACHE_NAME = "rawda-github-root-v10";
+var CACHE_NAME = "rawda-github-root-v12";
 var QCF_CACHE = "mishkah-qcf-v1";
 var MUSHAF_IMG_CACHE = "mishkah-mushaf-img-v1";
 var DATA_CACHE = "rawda-side-data-v1";
@@ -15,7 +15,7 @@ var PRECACHE_URLS = [
   "./assets/css/side.css",
   "./assets/css/complete.css",
   "./assets/js/side-features.js",
-  "./assets/js/complete-v11.js",
+  "./assets/js/complete-v12.js",
   "./assets/js/enhancements.js",
   "./assets/data/adhkar.json",
   "./assets/data/duas.json",
