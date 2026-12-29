@@ -1,0 +1,107 @@
+/* رَوْضَةٌ — أقسام الإصدار الكامل */
+.prayer-search-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px;align-items:center}
+.prayer-search-row input{flex:1;min-width:0;width:100%;min-height:42px;border-radius:999px;border:1px solid var(--line,#C9A24A);background:var(--picker,rgba(0,0,0,.25));color:var(--text,inherit);padding:6px 14px;font:inherit}
+.prayer-city-results{flex:1 1 100%;display:flex;flex-direction:column;gap:6px}
+.prayer-city-results[hidden]{display:none!important}
+.prayer-city-hit{text-align:right;min-height:40px;border-radius:12px;border:1px solid var(--line,rgba(201,162,74,.45));background:var(--chip,rgba(201,162,74,.12));color:var(--text,inherit);font:inherit;font-weight:700;padding:6px 12px}
+.rawda-home-extra{display:flex;flex-direction:column;gap:8px;margin:10px 0 4px}
+.rawda-chip,.rawda-daily{position:relative;display:block;width:100%;text-align:right;border-radius:16px;border:1px solid rgba(201,162,74,.55);background:linear-gradient(165deg,#1a1408,#0a0a0a);color:#f6ecd0;padding:16px 18px 16px 42px;font:inherit;cursor:pointer;box-sizing:border-box}
+.rawda-card-close{position:absolute;left:10px;top:10px;width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:#d8cba8;font-size:18px;line-height:1;cursor:pointer}
+.rawda-chip[hidden],.rawda-daily[hidden]{display:none!important}
+.rawda-chip strong,.rawda-daily strong{display:block;color:#e8c97a;font-weight:800}
+.rawda-daily p{margin:6px 0 0;line-height:1.7;font-weight:700}
+.rawda-daily small{display:block;margin-top:4px;color:#c9a24a;font-weight:800}
+.rawda-daily-actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.rawda-daily-actions button,.rawda-btn{min-height:40px;border-radius:999px;border:1px solid var(--line,#C9A24A);background:var(--chip,rgba(201,162,74,.16));color:var(--accent,#f0d48a);font:inherit;font-weight:800;padding:4px 12px}
+.rawda-daily-actions button{border-color:#C9A24A;background:rgba(201,162,74,.16);color:#f0d48a}
+.home-card.home-more{min-height:92px}
+#panel-more{overflow-x:hidden;max-width:100%}
+#panel-more .more-stage,#panel-more .rawda-card{border-radius:18px;border:1px solid var(--line,rgba(201,162,74,.4));background:var(--card,rgba(255,255,255,.04));padding:16px;margin-top:10px;box-sizing:border-box;max-width:100%;color:var(--text,inherit)}
+.more-subhead{display:flex;align-items:center;gap:10px;margin:4px 0 8px;flex-wrap:wrap}
+.more-back{flex:none;min-height:40px;border-radius:999px;border:1px solid var(--line,#C9A24A);background:var(--chip,rgba(201,162,74,.16));color:var(--accent,#f0d48a);font:inherit;font-weight:800;padding:4px 14px}
+.more-subhead .zikr-title{flex:1;margin:0;text-align:right;font-size:clamp(1.25rem,5.4vw,1.8rem)}
+.more-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.more-grid button{min-height:78px;border-radius:14px;border:1px solid var(--line,rgba(201,162,74,.45));background:var(--chip,rgba(201,162,74,.1));color:var(--text,inherit);font:inherit;font-weight:800;padding:10px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+.more-grid .more-ico{width:28px;height:28px;color:var(--accent,#e8c97a)}
+.more-grid .more-ico svg{width:28px;height:28px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rawda-card h2,.rawda-card h3{margin:0 0 8px;color:var(--accent,#e8c97a)}
+.rawda-card p,.rawda-card li{line-height:1.8;color:var(--text,inherit)}
+.rawda-card small{color:var(--muted, #d8cba8)}
+.rawda-form{display:flex;flex-direction:column;gap:10px;margin:10px 0}
+.rawda-form label{display:flex;flex-direction:column;gap:6px;width:100%;font-weight:800;color:var(--text,inherit)}
+.rawda-form input,.rawda-form select,.rawda-card input,.rawda-card select{width:100%;max-width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line,#C9A24A);background:var(--picker,rgba(0,0,0,.2));color:var(--text,inherit);padding:8px 12px;font:inherit;box-sizing:border-box}
+.rawda-form select,.rawda-card select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(12px) calc(50% - 3px),calc(18px) calc(50% - 3px);background-size:6px 6px,6px 6px;background-repeat:no-repeat;padding-left:28px}
+.rawda-form .rawda-btn{width:100%}
+.quran-ayah,.rawda-daily p,#tafsirOut .quran-ayah,#hifzOut p,.fav-ayah,.guide-ayah{font-family:"Amiri Quran","UthmanicHafs","Scheherazade New",serif;line-height:2.05;font-weight:400}
+.qibla-dial{width:min(72vw,240px);height:min(72vw,240px);margin:12px auto;border-radius:50%;border:2px solid #C9A24A;position:relative;background:radial-gradient(circle,#1a1408,#050505);overflow:hidden}
+.qibla-rose{position:absolute;inset:0;transition:transform .12s linear}
+.qibla-mark{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;display:grid;place-items:center;color:#e8c97a;font-weight:800;font-size:.85rem}
+.qibla-mark.n{transform:translateY(-92px);color:#f6ecd0}
+.qibla-mark.e{transform:translateX(92px)}
+.qibla-mark.s{transform:translateY(92px)}
+.qibla-mark.w{transform:translateX(-92px)}
+.qibla-needle{position:absolute;left:50%;top:14%;width:4px;height:36%;margin-left:-2px;background:#e8c97a;transform-origin:50% 100%;border-radius:4px;z-index:2}
+.qibla-needle:after{content:"";position:absolute;left:50%;top:-7px;margin-left:-6px;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:10px solid #e8c97a}
+.qibla-hub{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#C9A24A;z-index:3}
+.hijri-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.hijri-grid span,.hijri-grid b{min-height:34px;display:grid;place-items:center;border-radius:8px;font-size:.78rem;color:var(--text,inherit)}
+.hijri-grid .occ{background:var(--chip,rgba(201,162,74,.28));color:var(--accent,#f0d48a)}
+.imsak-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.imsak-table{width:100%;border-collapse:collapse;font-size:.86rem;color:var(--text,inherit)}
+.imsak-table th,.imsak-table td{border-bottom:1px solid var(--line,rgba(201,162,74,.25));padding:8px 4px;text-align:center}
+.names-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.name-card{border:1px solid var(--line,rgba(201,162,74,.35));border-radius:14px;padding:10px;color:var(--text,inherit)}
+.name-card b{display:block;color:var(--accent,#e8c97a);font-size:1.15rem}
+.fav-btn{margin-inline-start:6px}
+.ayah-tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#iosHint{position:fixed;left:12px;right:12px;bottom:12px;z-index:70;border-radius:16px;border:1px solid #C9A24A;background:#14110a;color:#f6ecd0;padding:12px}
+#iosHint[hidden]{display:none!important}
+#optNotify[hidden]{display:none!important}
+.hifz-hide{filter:blur(7px)}
+.rawda-progress{height:8px;border-radius:99px;background:rgba(127,127,127,.25);overflow:hidden}
+.rawda-progress i{display:block;height:100%;background:#C9A24A}
+.daily-check{display:flex;align-items:center;gap:8px;margin:8px 0;font-weight:800;color:var(--text,inherit)}
+.daily-check input{width:20px;height:20px;flex:none}
+.extra-adhkar{display:flex;flex-direction:column;gap:8px}
+html[data-theme="cream"] #panel-more .more-stage,
+html[data-theme="cream"] #panel-more .rawda-card,
+html[data-theme="cream"] .more-grid button,
+html[data-theme="cream"] .rawda-form input,
+html[data-theme="cream"] .rawda-form select,
+html[data-theme="cream"] .rawda-card input,
+html[data-theme="cream"] .rawda-card select{background:var(--card);color:var(--text);border-color:var(--line)}
+html[data-theme="cream"] .rawda-btn,
+html[data-theme="cream"] .more-back{color:var(--accent);background:var(--chip);border-color:var(--line)}
+html[data-theme="cream"] .rawda-card h2,
+html[data-theme="cream"] .rawda-card h3,
+html[data-theme="cream"] .name-card b,
+html[data-theme="cream"] .more-grid .more-ico{color:var(--accent)}
+html[data-theme="cream"] .rawda-card small,
+html[data-theme="cream"] .hijri-grid span,
+html[data-theme="cream"] .hijri-grid b{color:var(--muted)}
+@media (max-width:420px){
+  .wrap{padding-left:12px;padding-right:12px}
+  #panel-more .more-stage,#panel-more .rawda-card{padding:14px}
+  .more-grid{gap:8px}
+  .more-grid button{min-height:74px;font-size:.92rem}
+  .names-grid{grid-template-columns:1fr}
+  .qibla-mark.n{transform:translateY(-78px)}
+  .qibla-mark.e{transform:translateX(78px)}
+  .qibla-mark.s{transform:translateY(78px)}
+  .qibla-mark.w{transform:translateX(-78px)}
+}
+
+
+/* GitHub Pages new/ corrections */
+.wall-card,.wall-preview-stage{background:linear-gradient(165deg,#3a2a08,#141003 60%,#241a05)!important}
+.wall-img{opacity:0;transition:opacity .45s ease}
+.wall-img.is-loaded{opacity:1}
+#optDrawer{visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s}
+#optDrawer.is-open{visibility:visible;transition:transform .25s ease}
+.ramadan-main{display:block;width:100%;min-height:44px;padding:0;border:0;background:transparent;color:inherit;font:inherit;text-align:right;cursor:pointer}
+.ramadan-main strong{display:block;color:#e8c97a;font-weight:800}
+#optBtn{width:44px!important;height:44px!important}
+#optDrawer .opt-close{min-width:44px;min-height:44px}
+#optDrawer .opt-swatch{width:44px;height:44px}
+.rawda-card-close{width:44px;height:44px}
+.filter-pill,.font-tools button,.share-card-btn,.dua-share-btn,.hadith-share-btn,.more-back,.rawda-daily-actions button,.rawda-btn,.prayer-city-hit,.prayer-search-row input{min-height:44px}

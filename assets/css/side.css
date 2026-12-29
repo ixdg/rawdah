@@ -1,0 +1,231 @@
+/* إضافات النسخة الجانبية — هوية أسود وذهبي */
+.home-reminders{display:flex;flex-direction:column;gap:10px;margin:12px 0 4px}
+.gold-banner{
+  display:block;width:100%;text-align:right;padding:14px 16px;border-radius:20px;
+  background:linear-gradient(165deg,#1a1408,#0a0a0a);border:2px solid #C9A24A;
+  color:#F7E7B4;box-shadow:0 8px 18px rgba(0,0,0,.35);cursor:pointer
+}
+.gold-banner[hidden]{display:none!important}
+.gold-banner strong{display:block;font-family:"Aref Ruqaa",serif;font-size:1.25rem;color:#E8C97A;margin-bottom:4px}
+.gold-banner span{display:block;font-weight:700;line-height:1.6;color:#fff8e8}
+.gold-banner small{display:block;margin-top:6px;color:#C9A24A;font-weight:800}
+.filter-pills{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.filter-pill{
+  min-height:40px;padding:6px 14px;border-radius:999px;font-weight:800;
+  background:rgba(201,162,74,.12);border:1px solid rgba(201,162,74,.45);color:var(--text,#fff)
+}
+.filter-pill.on{background:#C9A24A;color:#000;border-color:#E8C97A}
+.font-tools{display:flex;gap:8px;justify-content:center;align-items:center;margin:8px 0}
+.font-tools button{
+  min-width:48px;min-height:40px;border-radius:12px;font-weight:800;font-size:1.1rem;
+  background:#C9A24A;color:#000;border:1px solid #E8C97A
+}
+.font-tools span{font-weight:800;color:var(--accent,#E8C97A)}
+.share-card-btn,.dua-share-btn,.hadith-share-btn{
+  margin-top:8px;min-height:40px;padding:4px 14px;border-radius:999px;font-weight:800;
+  background:rgba(201,162,74,.16);border:1px solid #C9A24A;color:var(--accent,#E8C97A)
+}
+.dua-card,.after-item,.ruqyah-text-card{
+  background:var(--card,rgba(255,255,255,.06));border:1px solid var(--line,rgba(201,162,74,.4));
+  border-radius:18px;padding:12px 14px;margin-top:10px
+}
+.dua-card p,.after-item p,.ruqyah-text-card p{margin:0;line-height:1.9;font-weight:700}
+.dua-src,.ruqyah-src{margin:8px 0 0;color:var(--accent,#E8C97A);font-weight:800}
+.after-stage,.duas-stage{border-radius:24px;padding:16px 14px;margin-top:8px;
+  background:var(--stage,linear-gradient(165deg,#1a1408,#000));border:1px solid #C9A24A;text-align:center}
+.share-modal{
+  position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.72);
+  display:flex;align-items:center;justify-content:center;padding:16px
+}
+.share-modal[hidden]{display:none!important}
+.share-sheet{
+  width:min(420px,100%);background:#0b0b0b;border:2px solid #C9A24A;border-radius:22px;
+  padding:16px;color:#fff;text-align:center
+}
+.share-sheet h2{margin:0 0 8px;font-family:"Aref Ruqaa",serif;color:#E8C97A}
+.share-sheet canvas,.share-sheet img{max-width:220px;background:#fff;border-radius:12px;margin:8px auto;display:block}
+.share-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.share-actions button{
+  min-height:42px;padding:6px 14px;border-radius:999px;font-weight:800;
+  background:#C9A24A;color:#000
+}
+.prayer-geo-status{margin:6px 0 0;font-weight:700;color:var(--muted,#e6dcff)}
+.after-count{
+  margin-top:8px;min-height:44px;padding:4px 16px;border-radius:999px;font-weight:800;
+  background:#C9A24A;color:#000
+}
+#panel-adhkar .zikr-text{font-size:calc(1.08rem * var(--read-scale,1))}
+#panel-hadith .hadith-text{font-size:calc(1.22rem * var(--read-scale,1))}
+#panel-ruqyah .ruqyah-written{font-size:calc(1.05rem * var(--read-scale,1))}
+#panel-duas .dua-text{font-size:calc(1.12rem * var(--read-scale,1))}
+#panel-after .after-item p{font-size:calc(1.08rem * var(--read-scale,1))}
+html[data-theme="cream"] .gold-banner{background:linear-gradient(165deg,#fffaf1,#f3e6cc);color:#1c140c}
+html[data-theme="cream"] .gold-banner span{color:#1c140c}
+html[data-theme] .home-card.home-duas,
+html[data-theme="gold"] .home-card.home-duas,
+html[data-theme="cream"] .home-card.home-duas,
+html[data-theme="night"] .home-card.home-duas,
+html[data-theme="emerald"] .home-card.home-duas,
+html[data-theme="blue"] .home-card.home-duas{
+  min-height:82px;padding:10px 16px;border-radius:18px
+}
+.home-card.home-duas{min-height:82px;padding:10px 16px;border-radius:18px}
+
+#panel-radio .radio-stage{
+  background:radial-gradient(circle at 50% 18%,#1c1508 0%,#0b0905 55%,#050403 100%);
+  border:1.5px solid rgba(201,162,74,.55);
+  border-radius:22px
+}
+#panel-radio .radio-now{
+  display:flex;align-items:center;justify-content:center;gap:8px;color:#E8C97A
+}
+#radioNow svg,#panel-radio .radio-waves{width:26px;height:26px;flex:0 0 26px;display:inline-block}
+#panel-radio .radio-status{color:rgba(232,201,122,.86)}
+#panel-radio .radio-live-dot{
+  display:inline-block;width:8px;height:8px;border-radius:50%;
+  background:#E8C97A;box-shadow:0 0 8px rgba(232,201,122,.8);
+  vertical-align:middle;margin-inline-end:4px
+}
+#panel-radio .radio-btns .player-play{
+  display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;
+  background:linear-gradient(160deg,#E8C97A,#B98E34);color:#090704;text-shadow:none;
+  box-shadow:none
+}
+#panel-radio .radio-btns .player-stop{
+  display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;
+  background:rgba(201,162,74,.09);border:1px solid rgba(201,162,74,.4);color:#E8C97A;
+  box-shadow:none
+}
+#panel-radio .radio-ico{width:18px;height:18px;display:block}
+#panel-radio .station-grid,#panel-tv .station-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+#panel-radio .station-card,
+#panel-tv .station-card{
+  position:relative;overflow:hidden;
+  min-height:132px;border-radius:18px;
+  background:linear-gradient(165deg,#16120b 0%,#0a0805 100%);
+  border:1px solid rgba(201,162,74,.38);
+  box-shadow:none;color:#FFF8EA
+}
+#panel-radio .station-card::after,
+#panel-tv .station-card::after{display:none}
+#panel-radio .station-card .st-bg,
+#panel-tv .station-card .st-bg{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.56;z-index:0
+}
+#panel-radio .station-card .st-scrim,
+#panel-tv .station-card .st-scrim{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(7,7,9,.28),rgba(26,18,8,.78) 72%,rgba(7,7,9,.88))
+}
+#panel-radio .station-card .st-icon,
+#panel-radio .station-card .st-name,
+#panel-radio .station-card small,
+#panel-radio .station-card .st-portrait-wrap,
+#panel-tv .station-card .st-icon,
+#panel-tv .station-card .st-name,
+#panel-tv .station-card small{position:relative;z-index:2}
+#panel-radio .station-card .st-name,
+#panel-tv .station-card .st-name{
+  font-family:"Aref Ruqaa",serif;font-weight:700;color:#fff;
+  text-shadow:0 2px 8px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.9)
+}
+#panel-radio .station-card small,
+#panel-tv .station-card small{color:#E8C97A;opacity:1;text-shadow:0 2px 8px rgba(0,0,0,.9)}
+#panel-radio .station-card .st-icon,
+#panel-tv .station-card .st-icon{
+  width:38px;height:38px;border-radius:50%;
+  background:rgba(7,7,9,.45);color:#E8C97A;
+  border:1.5px solid #C9A24A;box-shadow:none
+}
+#panel-radio .station-card .st-icon .radio-ico,
+#panel-tv .station-card .st-icon .radio-ico{width:16px;height:16px}
+#panel-radio .st-portrait-wrap{position:relative;width:50px;height:50px;display:inline-block}
+#panel-radio .st-portrait{
+  width:50px;height:50px;border-radius:50%;object-fit:cover;object-position:top center;
+  border:2px solid #e8c97a;display:block;background:#070709
+}
+#panel-radio .station-card .st-badge{
+  position:absolute;inset-inline-end:-4px;bottom:-4px;z-index:3;
+  width:20px;height:20px;border-radius:50%;
+  background:#C9A24A;color:#070709;border:1px solid #E8C97A
+}
+#panel-radio .st-badge .radio-ico{width:11px;height:11px}
+#panel-radio .station-card.selected,
+#panel-radio .station-card.is-playing,
+#panel-tv .station-card.selected{
+  outline:none;border-color:#E8C97A;box-shadow:0 0 16px rgba(232,201,122,.45)
+}
+#panel-radio .station-card.is-playing .st-icon,
+#panel-tv .station-card.selected .st-icon{
+  background:#E8C97A;color:#090704;border-color:#E8C97A
+}
+#panel-hadith .audio-stage,
+#panel-hadith .zikr-stage{
+  background:linear-gradient(165deg,#1a1408,#070709);
+  border:1px solid rgba(201,162,74,.45);
+  border-radius:22px;color:#fff
+}
+#panel-hadith .cat-card{
+  background:linear-gradient(165deg,rgba(201,162,74,.16),rgba(7,7,9,.92));
+  border:1px solid rgba(201,162,74,.45);
+  border-radius:18px;color:#fff;
+  box-shadow:none
+}
+#panel-hadith .cat-card::after{display:none}
+#panel-hadith .cat-card .c-name{color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.75)}
+#panel-hadith .cat-card small{color:#E8C97A;opacity:1}
+#panel-hadith .cat-card.selected{
+  background:linear-gradient(165deg,#E8C97A,#C9A24A);
+  border-color:#E8C97A;color:#070709;outline:none
+}
+#panel-hadith .cat-card.selected .c-name,
+#panel-hadith .cat-card.selected small{color:#070709;text-shadow:none}
+#panel-hadith .surah-btn,
+#panel-hadith .hadith-share-btn,
+#panel-hadith .font-tools button,
+#panel-hadith .audio-item{
+  background:rgba(201,162,74,.12);
+  border:1px solid rgba(201,162,74,.45);
+  color:#fff;border-radius:999px
+}
+#panel-hadith .audio-item{border-radius:18px}
+#panel-hadith .surah-btn:disabled{opacity:.45}
+#panel-hadith .audio-item.playing,
+#panel-hadith .surah-btn.on{
+  background:#C9A24A;border-color:#E8C97A;color:#070709
+}
+#panel-hadith .audio-item .a-play{
+  background:rgba(7,7,9,.45);color:#E8C97A;border:1.5px solid #C9A24A
+}
+#panel-hadith .audio-item.playing .a-play{
+  background:#070709;color:#E8C97A;border-color:#E8C97A
+}
+#panel-hadith .audio-item .a-title{color:#fff}
+#panel-hadith .audio-item .a-sub,
+#panel-hadith .audio-item .a-dur{color:#E8C97A}
+#panel-hadith .hadith-card{
+  background:rgba(201,162,74,.08);
+  border:1px solid rgba(201,162,74,.4);
+  border-radius:18px
+}
+#panel-hadith .hadith-text{color:#fff}
+#panel-hadith .hadith-src{color:#E8C97A}
+#panel-hadith .surah-search{
+  background:rgba(7,7,9,.72);border:1px solid rgba(201,162,74,.45);color:#fff;border-radius:999px
+}
+.tv-quality{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 4px}
+.tv-quality-btn{
+  min-height:40px;padding:6px 14px;border-radius:999px;font-weight:800;
+  background:rgba(201,162,74,.12);border:1px solid rgba(201,162,74,.45);color:#fff
+}
+.tv-quality-btn.on{background:#C9A24A;color:#070709;border-color:#E8C97A}
+
+#panel-tv #channelGrid .station-card{
+  min-height:92px;height:96px;padding:10px 10px;
+}
+#panel-tv #channelGrid .station-card .st-bg{
+  object-fit:cover;object-position:center;
+}
+#panel-tv #channelGrid .station-card .st-icon{width:32px;height:32px}
+#panel-tv #channelGrid .station-card .st-name{font-size:1.05rem;line-height:1.25}
+#panel-tv #channelGrid .station-card small{font-size:.78rem;line-height:1.2}
