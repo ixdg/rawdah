@@ -1,0 +1,24 @@
+name: Revert Rawdah Plus
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/revert-rawda-plus.yml'
+permissions:
+  contents: write
+jobs:
+  revert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Revert plus features
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git revert --no-commit 30665765429c8f6ec91703555d08a579db36ad94
+          rm -rf .github/workflows/revert-rawda-plus.yml
+          git add -A
+          git commit -m "Revert website to before comments request"
+          git push
