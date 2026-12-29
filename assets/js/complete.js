@@ -914,7 +914,7 @@
     ctx.strokeStyle = "#C9A24A"; ctx.lineWidth = 8; ctx.strokeRect(36, 36, 1008, 1278);
     ctx.fillStyle = "#FFF8EA"; ctx.direction = "rtl"; ctx.textAlign = "center";
     ctx.font = "700 54px 'Aref Ruqaa', serif";
-    var words = String(text).split(/\s+/), line = "", y = 520;
+    var words = String(text).split(/\s+/), line = "", y = 430;
     words.forEach(function (word) {
       var test = line ? line + " " + word : word;
       if (ctx.measureText(test).width > 860 && line) { ctx.fillText(line, 540, y); y += 80; line = word; }
@@ -923,6 +923,19 @@
     if (line) ctx.fillText(line, 540, y);
     ctx.fillStyle = "#E8C97A"; ctx.font = "700 32px sans-serif";
     ctx.fillText(src || "رَوْضَةٌ", 540, y + 90);
+    try {
+      var qr = qrcode(0, "M");
+      qr.addData("https://ixdg.github.io/rawdah/");
+      qr.make();
+      var count = qr.getModuleCount(), qrSize = 220, cell = qrSize / (count + 8);
+      var qrX = (1080 - qrSize) / 2, qrY = 920;
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(qrX, qrY, qrSize, qrSize);
+      ctx.fillStyle = "#000000";
+      for (var r = 0; r < count; r++) for (var c = 0; c < count; c++) {
+        if (qr.isDark(r, c)) ctx.fillRect(qrX + (c + 4) * cell, qrY + (r + 4) * cell, Math.ceil(cell), Math.ceil(cell));
+      }
+    } catch (e) {}
+    ctx.fillStyle = "#E8C97A"; ctx.font = "700 32px sans-serif";
     ctx.fillText("https://ixdg.github.io/rawdah/", 540, 1200);
     canvas.toBlob(function (blob) {
       if (!blob) return;
