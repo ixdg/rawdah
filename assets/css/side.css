@@ -248,25 +248,3 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
 .mushaf-page-btn,.theme-btn,.index-tabs button,.wall-filters button,.reciter-option,.zikr-count,.rawda-daily-actions button,.rawda-btn,.more-back,.prayer-city-hit,.filter-pill,.font-tools button,.share-card-btn,.dua-share-btn,.hadith-share-btn{min-height:44px}
 .reciter-option{min-height:44px}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-
-/* مشغّل موحّد وتنبيهات وإحصاءات محلية */
-.rawda-player{position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:120;max-width:560px;margin:0 auto;background:linear-gradient(165deg,#1a1408,#070709);border:1.5px solid #C9A24A;border-radius:20px;color:#FFF8EA;padding:12px 14px;box-shadow:0 14px 36px rgba(0,0,0,.55);text-align:center}
-.rawda-player[hidden]{display:none!important}
-.rawda-player-title{font-weight:800;color:#E8C97A;margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rawda-player-row{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
-.rawda-player-row button,.rawda-player-row select,.rawda-player>button{min-height:44px;border-radius:999px;border:1px solid #C9A24A;background:rgba(201,162,74,.16);color:#F0D48A;font:inherit;font-weight:800;padding:6px 14px;cursor:pointer}
-.rawda-player-row button:disabled{opacity:.4;cursor:default}
-#rawdaToggle{min-width:58px;background:#C9A24A;color:#000;font-size:1.1rem}
-.rawda-player-seek{display:flex;gap:10px;align-items:center;margin-top:10px;direction:ltr}
-.rawda-player-seek span{font-weight:800;color:#E8C97A;min-width:92px}
-.rawda-player-seek input{flex:1;min-height:44px;accent-color:#C9A24A}
-.rawda-player-error{margin:10px 0 0;color:#FFD9A8;line-height:1.8;font-weight:700}
-#rawdaRetry,#rawdaResume{margin-top:10px}
-.rawda-notify-box{margin:0 0 14px;text-align:center}
-.rawda-notify-btn{min-height:48px;border-radius:999px;border:1px solid #C9A24A;background:rgba(201,162,74,.16);color:#F0D48A;font:inherit;font-weight:800;padding:8px 20px;cursor:pointer}
-.rawda-notify-btn[aria-pressed="true"]{background:#C9A24A;color:#000}
-.rawda-notify-note{margin:8px 0 0;color:var(--muted,#e6dcff);line-height:1.8;font-weight:600}
-.rawda-local-stats{margin:18px 0 4px;border:1px dashed rgba(201,162,74,.45);border-radius:16px;padding:10px 14px;color:var(--muted,#e6dcff)}
-.rawda-local-stats summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:800;color:#E8C97A}
-.rawda-local-stats pre{white-space:pre-wrap;font:inherit;line-height:1.9;text-align:right}
-.rawda-local-stats button{min-height:44px;border-radius:999px;border:1px solid rgba(201,162,74,.6);background:transparent;color:#F0D48A;font:inherit;font-weight:800;padding:6px 16px;cursor:pointer}
