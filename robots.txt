@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /rawdah/
+Disallow: /rawdah/rawda.apk
+
+Sitemap: https://ixdg.github.io/rawdah/sitemap.xml

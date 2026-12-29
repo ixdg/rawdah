@@ -229,3 +229,22 @@ html[data-theme="blue"] .home-card.home-duas{
 #panel-tv #channelGrid .station-card .st-icon{width:32px;height:32px}
 #panel-tv #channelGrid .station-card .st-name{font-size:1.05rem;line-height:1.25}
 #panel-tv #channelGrid .station-card small{font-size:.78rem;line-height:1.2}
+
+/* تحسينات: بحث موحّد، مصادر، وصولية */
+.uni-search{margin:12px 0 4px}
+.uni-label{display:block;font-weight:800;color:#E8C97A;margin:0 0 8px;text-align:center}
+.uni-row{display:flex;gap:8px}
+.uni-row input{flex:1;min-height:48px;border-radius:999px;border:1px solid rgba(201,162,74,.55);background:rgba(0,0,0,.35);color:#FFF8EA;padding:8px 16px;font:inherit}
+.uni-row button{min-height:48px;min-width:84px;border-radius:999px;border:1px solid #C9A24A;background:#C9A24A;color:#000;font:inherit;font-weight:800;cursor:pointer}
+.uni-status{margin:8px 0 0;text-align:center;color:var(--muted,#e6dcff);font-weight:700}
+.uni-results{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.uni-result{display:block;width:100%;min-height:44px;text-align:right;border-radius:16px;border:1px solid rgba(201,162,74,.45);background:rgba(255,255,255,.05);color:#FFF8EA;padding:12px 14px;font:inherit;cursor:pointer}
+.uni-result strong{display:block;color:#E8C97A;margin:4px 0}
+.uni-kind{display:inline-block;border:1px solid rgba(201,162,74,.6);border-radius:999px;padding:2px 10px;font-size:.85rem;font-weight:800;color:#E8C97A}
+.uni-flash{outline:3px solid #E8C97A!important;outline-offset:3px}
+.source-note{margin:16px 4px 4px;padding:12px 14px;border-radius:16px;border:1px dashed rgba(201,162,74,.5);color:var(--muted,#e6dcff);line-height:1.9;font-weight:600;text-align:right}
+button,a,input,select,[tabindex]{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #E8C97A;outline-offset:2px}
+.mushaf-page-btn,.theme-btn,.index-tabs button,.wall-filters button,.reciter-option,.zikr-count,.rawda-daily-actions button,.rawda-btn,.more-back,.prayer-city-hit,.filter-pill,.font-tools button,.share-card-btn,.dua-share-btn,.hadith-share-btn{min-height:44px}
+.reciter-option{min-height:44px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}

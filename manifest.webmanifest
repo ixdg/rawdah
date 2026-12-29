@@ -28,5 +28,28 @@
       "type": "image/png",
       "purpose": "any"
     }
+  ],
+  "id": "./",
+  "categories": [
+    "education",
+    "lifestyle"
+  ],
+  "shortcuts": [
+    {
+      "name": "القرآن الكريم",
+      "url": "./#quran"
+    },
+    {
+      "name": "الأذكار",
+      "url": "./#adhkar"
+    },
+    {
+      "name": "مواقيت الصلاة",
+      "url": "./#prayer"
+    },
+    {
+      "name": "الأدعية",
+      "url": "./#duas"
+    }
   ]
 }

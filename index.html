@@ -1993,6 +1993,9 @@
 </style>
 <link rel="stylesheet" href="assets/css/side.css" />
 <link rel="stylesheet" href="assets/css/complete.css?v=7" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"رَوْضَةٌ","url":"https://ixdg.github.io/rawdah/","inLanguage":"ar","description":"القرآن الكريم والأذكار والأدعية والأحاديث النبوية ومواقيت الصلاة وإذاعات إسلامية وبث مباشر للحرم."}
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -3703,7 +3706,9 @@ function renderWallGrid(){
       btn.className="wall-card";
       btn.setAttribute("aria-label","خلفية "+n);
       var img=document.createElement("img");
-      img.src=wallSrc(n);
+      img.src="assets/wallpapers/thumbs/"+wallName(n);
+      img.srcset="assets/wallpapers/thumbs/"+wallName(n)+" 270w, "+wallSrc(n)+" 720w";
+      img.sizes="(max-width:600px) 33vw, 220px";
       img.alt="";
       img.loading="lazy";
       img.decoding="async";
@@ -6188,5 +6193,6 @@ updateSavePageUI();
 <script src="assets/js/qrcode-utf8.js"></script>
 <script src="assets/js/side-features.js?v=5"></script>
 <script src="assets/js/complete-v11.js"></script>
+<script src="assets/js/enhancements.js?v=1"></script>
 </body>
 </html>
