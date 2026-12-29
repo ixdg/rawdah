@@ -6174,7 +6174,7 @@ updateSavePageUI();
       if(ev.data && ev.data.type==="OFFLINE_READY") showOfflineToast();
     });
     function registerPwaWorker(){
-      navigator.serviceWorker.register("sw.js", {scope:"./"}).then(function(){
+      navigator.serviceWorker.register("sw.js", {scope:"./", updateViaCache:"none"}).then(function(reg){ if(reg.update) reg.update();
         watchOfflineReady();
       }).catch(function(){});
     }
@@ -6186,6 +6186,6 @@ updateSavePageUI();
 <script src="assets/js/qrcode-generator.js"></script>
 <script src="assets/js/qrcode-utf8.js"></script>
 <script src="assets/js/side-features.js?v=5"></script>
-<script src="assets/js/complete-v10.js"></script>
+<script src="assets/js/complete-v11.js"></script>
 </body>
 </html>
