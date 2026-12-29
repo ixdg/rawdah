@@ -927,16 +927,23 @@
       var qr = qrcode(0, "M");
       qr.addData("https://ixdg.github.io/rawdah/");
       qr.make();
-      var count = qr.getModuleCount(), qrSize = 220, cell = qrSize / (count + 8);
-      var qrX = (1080 - qrSize) / 2, qrY = 920;
-      ctx.fillStyle = "#ffffff"; ctx.fillRect(qrX, qrY, qrSize, qrSize);
-      ctx.fillStyle = "#000000";
-      for (var r = 0; r < count; r++) for (var c = 0; c < count; c++) {
-        if (qr.isDark(r, c)) ctx.fillRect(qrX + (c + 4) * cell, qrY + (r + 4) * cell, Math.ceil(cell), Math.ceil(cell));
+      var count = qr.getModuleCount(), size = 116, x = 482, y = 1132, pad = 10;
+      var tile = size + pad * 2, tileX = x - pad, tileY = y - pad, r = 14;
+      ctx.beginPath();
+      ctx.moveTo(tileX + r, tileY);
+      ctx.arcTo(tileX + tile, tileY, tileX + tile, tileY + tile, r);
+      ctx.arcTo(tileX + tile, tileY + tile, tileX, tileY + tile, r);
+      ctx.arcTo(tileX, tileY + tile, tileX, tileY, r);
+      ctx.arcTo(tileX, tileY, tileX + tile, tileY, r);
+      ctx.closePath();
+      ctx.fillStyle = "rgba(18,14,7,0.85)"; ctx.fill();
+      ctx.strokeStyle = "rgba(232,201,122,0.28)"; ctx.lineWidth = 1.5; ctx.stroke();
+      var cell = size / count;
+      ctx.fillStyle = "rgba(232,201,122,0.62)";
+      for (var row = 0; row < count; row++) for (var col = 0; col < count; col++) {
+        if (qr.isDark(row, col)) ctx.fillRect(x + col * cell, y + row * cell, cell, cell);
       }
     } catch (e) {}
-    ctx.fillStyle = "#E8C97A"; ctx.font = "700 32px sans-serif";
-    ctx.fillText("https://ixdg.github.io/rawdah/", 540, 1200);
     canvas.toBlob(function (blob) {
       if (!blob) return;
       var file = new File([blob], "rawda.png", { type: "image/png" });
