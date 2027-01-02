@@ -422,3 +422,5 @@ body.mushaf-open .mushaf-pill{display:inline-flex;align-items:center;justify-con
 
 body.mushaf-open #quranFabWrap{display:block!important;position:fixed!important;z-index:95!important;left:50%!important;right:auto!important;top:auto!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;transform:translateX(-50%)!important;width:54px;height:54px}
 #quranFab{display:flex!important;align-items:center;justify-content:center;visibility:visible!important;opacity:1!important}
+
+body.mushaf-open .mushaf-page,body.mushaf-open #ayatList,body.mushaf-open .mushaf-scan-clip{border-radius:0!important;background:#000!important}
