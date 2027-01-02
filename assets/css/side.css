@@ -365,3 +365,13 @@ body.mushaf-open .mushaf-page{background:transparent;padding:0;box-shadow:none}
 body.mushaf-open #ayatList{background:transparent}
 body.mushaf-open .mushaf-svg{transform:scale(1.52,1.16);transform-origin:center}
 body.mushaf-open .mushaf-scan{transform:scale(1.52,1.16)}
+
+/* إصلاح أخطاء الصورة التسعة */
+body.mushaf-open .mushaf-page-stage{padding-bottom:112px}
+body.mushaf-open .ayah-tools{bottom:calc(66px + env(safe-area-inset-bottom))}
+body.mushaf-open .mushaf-foot{bottom:-42px}
+body.mushaf-open .mushaf-side-arrow{width:30px;height:48px;opacity:.45;font-size:1.2rem}
+body.mushaf-open #mushafGuideBtn,body.mushaf-open #mushafFullBtn,body.mushaf-open #fullScreenBtn{display:none!important}
+body.mushaf-open .audio-show-btn{top:calc(6px + env(safe-area-inset-top));padding:6px 12px;min-height:40px;font-size:.9rem}
+.rawda-dock button{min-height:46px}
+.rawda-dock svg{width:20px;height:20px}

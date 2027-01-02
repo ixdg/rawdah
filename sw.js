@@ -1,7 +1,7 @@
 /* رَوْضَةٌ — عامل الخدمة: الهيكل الخفيف أولًا، والصوت والبيانات عند الطلب */
 "use strict";
 
-var CACHE_NAME = "rawda-github-root-v29";
+var CACHE_NAME = "rawda-github-root-v30";
 var QCF_CACHE = "mishkah-qcf-v1";
 var MUSHAF_IMG_CACHE = "mishkah-mushaf-img-v1";
 var DATA_CACHE = "rawda-side-data-v1";
