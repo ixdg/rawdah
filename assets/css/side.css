@@ -310,3 +310,9 @@ body.mushaf-open #ayatList{border-radius:18px;overflow:hidden}
 body.mushaf-open .ayah-tools{position:absolute;left:0;right:0;bottom:-52px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:0}
 body.mushaf-open .ayah-tools .rawda-btn{min-height:42px;padding:6px 2px;font-size:.82rem;border-radius:999px}
 body.mushaf-open .fs-show-btn{transform:scale(.86);transform-origin:top left}
+
+body.mushaf-open .mushaf-svg{transform:scaleX(1.42);transform-origin:center}
+body.mushaf-open .ayah-tools{z-index:40;visibility:visible;opacity:1}
+body.mushaf-open .site-footer,body.mushaf-open footer{display:none!important}
+body.mushaf-open .mushaf-audio{max-height:34dvh;overflow:auto;margin-bottom:86px}
+body.mushaf-open .audio-show-btn{margin-bottom:86px}
