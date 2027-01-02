@@ -118,7 +118,14 @@
     fab.type = "button"; fab.id = "quranFab"; fab.textContent = "☰";
     fab.setAttribute("aria-label", "أزرار القرآن");
     var dragged = false;
-    fab.addEventListener("click", function () { if (!dragged) wrap.classList.toggle("open"); dragged = false; });
+    fab.addEventListener("click", function () {
+      if (!dragged) {
+        var r = wrap.getBoundingClientRect();
+        wrap.classList.toggle("from-right", r.left + 27 > innerWidth / 2);
+        wrap.classList.toggle("open");
+      }
+      dragged = false;
+    });
     fab.addEventListener("pointerdown", function (e) {
       var sx = e.clientX, sy = e.clientY, r = wrap.getBoundingClientRect(), moved = false;
       function move(ev) {
