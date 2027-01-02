@@ -359,3 +359,9 @@ body.mushaf-open .mushaf-page{width:100%;height:100%;aspect-ratio:auto;border-ra
 body.mushaf-open .mushaf-svg{transform:scaleX(1.18)}
 body.mushaf-open .ayah-tools{bottom:calc(70px + env(safe-area-inset-bottom))}
 body.mushaf-open .mushaf-foot{bottom:58px}
+
+/* إزالة الأبيض خارج برواز الزخرفة */
+body.mushaf-open .mushaf-page{background:transparent;padding:0;box-shadow:none}
+body.mushaf-open #ayatList{background:transparent}
+body.mushaf-open .mushaf-svg{transform:scale(1.52,1.16);transform-origin:center}
+body.mushaf-open .mushaf-scan{transform:scale(1.52,1.16)}
