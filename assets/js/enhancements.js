@@ -91,115 +91,24 @@
       more: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>'
     };
     var items = [
-      ["الرئيسية","__home"],["home","الرئيسية"],["quran","القرآن"],["adhkar","الأذكار"],["prayer","الصلاة"],["tv","البث"],["more","المزيد"]];
-    var nav = document.createElement("nav");
-    nav.id = "rawdaDock";
-    nav.className = "rawda-dock";
-    nav.setAttribute("aria-label", "التنقل الرئيسي");
-    nav.innerHTML = items.map(function (item) {
-      return '<button type="button" data-dock="' + item[0] + '" aria-label="' + item[1] + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + icons[item[0]] + '</svg><span>' + item[1] + '</span></button>';
-    }).join("");
-    document.body.appendChild(nav);
-    function syncDock() {
-      var current = "home";
-      items.forEach(function (item) {
-        var panel = $("panel-" + item[0]);
-        if (panel && panel.classList.contains("show")) current = item[0];
-      });
-      nav.querySelectorAll("button").forEach(function (btn) {
-        var active = btn.getAttribute("data-dock") === current;
-        btn.classList.toggle("active", active);
-        if (active) btn.setAttribute("aria-current", "page"); else btn.removeAttribute("aria-current");
-      });
-    }
-    nav.addEventListener("click", function (ev) {
-      var btn = ev.target.closest("button[data-dock]");
-      if (!btn) return;
-      var target = btn.getAttribute("data-dock");
-      if (target === "home") {
-        if (typeof window.showHome === "function") window.showHome();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else if (target === "more") {
-        var more = $("homeMore");
-        if (more) more.click(); else if (typeof window.setMode === "function") window.setMode("more");
-      } else if (typeof window.setMode === "function") {
-        window.setMode(target);
-      }
-      setTimeout(syncDock, 60);
-    });
-    new MutationObserver(syncDock).observe(document.body, { attributes: true, subtree: true, attributeFilter: ["class"] });
-    syncDock();
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", buildDock);
-  else buildDock();
-
-
-
-  /* ===== زر مباشر للبث ===== */
-  function buildLiveButton() {
-    var stage = document.querySelector("#panel-tv .tv-stage");
-    var video = $("tvVideo");
-    if (!stage || !video || $("tvLiveBtn")) return;
-    var btn = document.createElement("button");
-    btn.type = "button"; btn.id = "tvLiveBtn"; btn.className = "tv-live-btn";
-    btn.textContent = "🔴 مباشر";
-    btn.setAttribute("aria-label", "العودة إلى البث المباشر");
-    stage.appendChild(btn);
-    btn.addEventListener("click", function () {
-      try {
-        if (video.seekable && video.seekable.length) video.currentTime = Math.max(0, video.seekable.end(video.seekable.length - 1) - 1);
-        else if (isFinite(video.duration)) video.currentTime = Math.max(0, video.duration - 1);
-      } catch (e) {}
-      var p = video.play(); if (p && p.catch) p.catch(function () {});
-    });
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", buildLiveButton);
-  else buildLiveButton();
-
-
-
-  /* ===== أسهم تقليب جانبية للمصحف ===== */
-  function addMushafArrows() {
-    var page = $("mushafPage");
-    if (!page || $("mushafArrowPrev")) return;
-    [["mushafArrowPrev","prev","›","الصفحة السابقة","prevPageBtn"],
-     ["mushafArrowNext","next","‹","الصفحة التالية","nextPageBtn"]].forEach(function (cfg) {
-      var b = document.createElement("button");
-      b.type = "button"; b.id = cfg[0]; b.className = "mushaf-side-arrow " + cfg[1];
-      b.textContent = cfg[2]; b.setAttribute("aria-label", cfg[3]);
-      b.addEventListener("click", function () { var t = $(cfg[4]); if (t) t.click(); });
-      page.appendChild(b);
-    });
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addMushafArrows);
-  else addMushafArrows();
-
-
-  /* ===== زر دائري واحد لكل أزرار القرآن ===== */
-  function addQuranFab() {
-    if ($("quranFab")) return;
-    var items = [
-      ["الرئيسية","__home"],
-      ["بحث آية","searchAyahBtn"],["الاستماع","audioShowBtn"],["إخفاء","mushafHideBtn"],
-      ["شاشة كاملة","mushafFullBtn"],["دليل","mushafGuideBtn"],["المزيد","mushafMoreBtn"],
-      ["نسخ","ayahCopyBtn"],["مشاركة","ayahShareBtn"],["المفضلة","ayahFavBtn"],["التفسير","ayahTafsirBtn"],
-      ["السابقة","prevPageBtn"],["التالية","nextPageBtn"]
+      ["⌂","القائمة","__home"],["♪","الاستماع","audioShowBtn"],["↗","المشاركة","ayahShareBtn"],
+      ["☰","التفسير","ayahTafsirBtn"],["◐","الألوان والخط","mushafToolsBtn"]
     ];
     var wrap = document.createElement("div"); wrap.id = "quranFabWrap";
     var menu = document.createElement("div"); menu.id = "quranFabMenu";
     items.forEach(function (it, i) {
       var b = document.createElement("button");
-      b.type = "button"; b.className = "quran-fab-item"; b.textContent = it[0];
+      b.type = "button"; b.className = "quran-fab-item"; b.innerHTML = "<span>" + it[0] + "</span><small>" + it[1] + "</small>";
       b.style.setProperty("--i", i);
       b.addEventListener("click", function () {
         wrap.classList.remove("open");
         setTimeout(function () {
-          if (it[1] === "__home") {
+          if (it[2] === "__home") {
             var home = document.querySelector('#rawdaDock button[data-mode="home"]');
             if (home) home.click(); else location.hash = "";
             return;
           }
-          var t = $(it[1]);
+          var t = $(it[2]);
           if (t) { t.hidden = false; t.click(); }
         }, 60);
       });
