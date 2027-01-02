@@ -155,6 +155,21 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", buildLiveButton);
   else buildLiveButton();
 
+
+  /* ===== دليل المصحف لا يغطي الصفحة تلقائيًا ===== */
+  function guardMushafGuide() {
+    var guide = $("mushafGuide"), btn = $("mushafGuideBtn"), close = $("mushafGuideClose");
+    if (!guide || guide.dataset.guarded) return;
+    guide.dataset.guarded = "1";
+    guide.hidden = true; guide.classList.remove("user-open");
+    if (btn) btn.addEventListener("click", function () {
+      setTimeout(function () { guide.hidden = false; guide.classList.add("user-open"); }, 0);
+    }, true);
+    if (close) close.addEventListener("click", function () { guide.classList.remove("user-open"); guide.hidden = true; });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", guardMushafGuide);
+  else guardMushafGuide();
+
   /* ===== تثبيت الموقع كتطبيق ===== */
   function buildInstall() {
     var standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
