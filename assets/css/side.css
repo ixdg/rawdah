@@ -332,3 +332,11 @@ body.mushaf-open .mushaf-side-arrow{display:flex;position:absolute;z-index:45;to
 body.mushaf-open .mushaf-side-arrow.prev{right:-8px}
 body.mushaf-open .mushaf-side-arrow.next{left:-8px}
 body.mushaf-open .mushaf-foot{position:absolute;left:50%;transform:translateX(-50%);bottom:8px;z-index:44}
+
+body.mushaf-open .ayah-tools{position:fixed!important;z-index:85;left:12px;right:12px;bottom:calc(74px + env(safe-area-inset-bottom));display:grid!important;grid-template-columns:repeat(4,1fr);gap:6px}
+body.mushaf-open .audio-show-btn{left:auto;right:12px;inset-inline-end:auto}
+body.mushaf-open .mushaf-side-arrow{width:38px}
+body.mushaf-open .mushaf-side-arrow.prev{right:6px}
+body.mushaf-open .mushaf-side-arrow.next{left:6px}
+body.mushaf-open .mushaf-audio{margin-bottom:92px}
+body.mushaf-open .mushaf-page-stage{padding-bottom:118px}
