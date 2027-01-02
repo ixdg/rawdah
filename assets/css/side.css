@@ -424,3 +424,11 @@ body.mushaf-open #quranFabWrap{display:block!important;position:fixed!important;
 #quranFab{display:flex!important;align-items:center;justify-content:center;visibility:visible!important;opacity:1!important}
 
 body.mushaf-open .mushaf-page,body.mushaf-open #ayatList,body.mushaf-open .mushaf-scan-clip{border-radius:0!important;background:#000!important}
+
+/* الخمسة داخل الزر العائم فقط */
+body.mushaf-open #quranFabWrap{left:10px!important;top:45%!important;bottom:auto!important;transform:none!important}
+#quranFabMenu{width:auto;left:72px;right:auto;bottom:auto;top:50%;transform:translateY(-50%) translateX(-12px) scale(.96);display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:20px}
+#quranFabWrap.open #quranFabMenu{transform:translateY(-50%)}
+#quranFabWrap.from-right #quranFabMenu{left:auto;right:72px;transform:translateY(-50%) translateX(12px) scale(.96)}
+#quranFabWrap.from-right.open #quranFabMenu{transform:translateY(-50%)}
+.quran-fab-item{min-height:48px;min-width:132px;flex-direction:row;justify-content:flex-start;padding:8px 12px}
