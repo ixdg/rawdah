@@ -908,7 +908,7 @@
     ctx.strokeStyle = "#C9A24A"; ctx.lineWidth = 8; ctx.strokeRect(36, 36, 1008, 1278);
     ctx.fillStyle = "#FFF8EA"; ctx.direction = "rtl"; ctx.textAlign = "center";
     ctx.font = "54px 'UthmanicHafs', serif";
-    var words = String(text).split(/\s+/), line = "", y = 430;
+    var words = String(text).replace(/[\u06DF\u06E0\u06E1\u06E2\u06E3\u06E4\u06E5\u06E6\u06E7\u06E8\u06E9\u06EA\u06EB\u06EC\u06ED]/g, "").split(/\s+/), line = "", y = 430;
     words.forEach(function (word) {
       var test = line ? line + " " + word : word;
       if (ctx.measureText(test).width > 860 && line) { ctx.fillText(line, 540, y); y += 80; line = word; }
