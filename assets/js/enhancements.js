@@ -79,6 +79,7 @@
   else window.addEventListener("load", function () { setTimeout(applyHash, 300); });
 
 
+
   /* ===== شريط سفلي عائم ===== */
   function buildDock() {
     if ($("rawdaDock")) return;
@@ -90,6 +91,35 @@
       tv: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="m8 3 4 3 4-3"/>',
       more: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>'
     };
+    var items = [["home","الرئيسية"],["quran","القرآن"],["adhkar","الأذكار"],["prayer","الصلاة"],["tv","البث"],["more","المزيد"]];
+    var nav = document.createElement("nav"); nav.id = "rawdaDock"; nav.className = "rawda-dock";
+    items.forEach(function (it) {
+      var b = document.createElement("button"); b.type = "button"; b.dataset.mode = it[0];
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + icons[it[0]] + '</svg><span>' + it[1] + '</span>';
+      b.addEventListener("click", function () {
+        if (it[0] === "home") { if (typeof window.showHome === "function") window.showHome(); }
+        else if (it[0] === "more") { var m = $("homeMore"); if (m) m.click(); else if (typeof window.setMode === "function") window.setMode("more"); }
+        else if (typeof window.setMode === "function") window.setMode(it[0]);
+      });
+      nav.appendChild(b);
+    });
+    document.body.appendChild(nav);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", buildDock);
+  else buildDock();
+
+  /* عند تحديث الصفحة ارجع للرئيسية لا للقرآن */
+  try {
+    var navEntry = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    if (navEntry && navEntry.type === "reload" && /^#\/?quran/.test(location.hash)) {
+      history.replaceState(null, "", location.pathname + location.search);
+      setTimeout(function () { if (typeof window.showHome === "function") window.showHome(); }, 400);
+    }
+  } catch (e) {}
+
+  /* ===== شريط سفلي عائم ===== */
+  function addQuranFab() {
+    if ($("quranFab")) return;
     var items = [
       ["⌂","القائمة","__home"],["♪","الاستماع","audioShowBtn"],["↗","المشاركة","ayahShareBtn"],
       ["☰","التفسير","ayahTafsirBtn"],["◐","الألوان والخط","mushafToolsBtn"]
