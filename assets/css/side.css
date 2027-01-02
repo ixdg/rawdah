@@ -385,3 +385,7 @@ body.mushaf-open .mushaf-page-stage{padding:0}
 body.mushaf-open .mushaf-page{background:#000;border-radius:0}
 body.mushaf-open .mushaf-svg,body.mushaf-open .mushaf-scan{filter:invert(1) hue-rotate(180deg) contrast(1.05)}
 body.mushaf-open .mushaf-foot{bottom:6px;left:auto;right:10px;transform:none}
+
+body.mushaf-open .mushaf-svg,body.mushaf-open .mushaf-scan{transform:scale(1.24,1.04)}
+body.mushaf-open #mushafSearchBtn,body.mushaf-open .surah-search{display:none!important}
+body.mushaf-open .mushaf-page{border:0}
