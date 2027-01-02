@@ -78,6 +78,59 @@
   if (document.readyState === "complete") setTimeout(applyHash, 300);
   else window.addEventListener("load", function () { setTimeout(applyHash, 300); });
 
+
+  /* ===== شريط سفلي عائم ===== */
+  function buildDock() {
+    if ($("rawdaDock")) return;
+    var icons = {
+      home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>',
+      quran: '<path d="M5 3h13a1 1 0 0 1 1 1v16H6a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1Z"/><path d="M4 18a2 2 0 0 1 2-2h13"/><path d="M9 7h6"/>',
+      adhkar: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/>',
+      prayer: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+      more: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>'
+    };
+    var items = [["home","الرئيسية"],["quran","القرآن"],["adhkar","الأذكار"],["prayer","الصلاة"],["more","المزيد"]];
+    var nav = document.createElement("nav");
+    nav.id = "rawdaDock";
+    nav.className = "rawda-dock";
+    nav.setAttribute("aria-label", "التنقل الرئيسي");
+    nav.innerHTML = items.map(function (item) {
+      return '<button type="button" data-dock="' + item[0] + '" aria-label="' + item[1] + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + icons[item[0]] + '</svg><span>' + item[1] + '</span></button>';
+    }).join("");
+    document.body.appendChild(nav);
+    function syncDock() {
+      var current = "home";
+      items.forEach(function (item) {
+        var panel = $("panel-" + item[0]);
+        if (panel && panel.classList.contains("show")) current = item[0];
+      });
+      nav.querySelectorAll("button").forEach(function (btn) {
+        var active = btn.getAttribute("data-dock") === current;
+        btn.classList.toggle("active", active);
+        if (active) btn.setAttribute("aria-current", "page"); else btn.removeAttribute("aria-current");
+      });
+    }
+    nav.addEventListener("click", function (ev) {
+      var btn = ev.target.closest("button[data-dock]");
+      if (!btn) return;
+      var target = btn.getAttribute("data-dock");
+      if (target === "home") {
+        if (typeof window.showHome === "function") window.showHome();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (target === "more") {
+        var more = $("homeMore");
+        if (more) more.click(); else if (typeof window.setMode === "function") window.setMode("more");
+      } else if (typeof window.setMode === "function") {
+        window.setMode(target);
+      }
+      setTimeout(syncDock, 60);
+    });
+    new MutationObserver(syncDock).observe(document.body, { attributes: true, subtree: true, attributeFilter: ["class"] });
+    syncDock();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", buildDock);
+  else buildDock();
+
   /* ===== 4) بحث موحّد ===== */
   var searchData = null, searchPromise = null;
   function loadSearchData() {
