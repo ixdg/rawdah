@@ -179,6 +179,21 @@
   else addQuranFab();
 
 
+
+  /* سهما تقليب أسفل الصفحة بجانب الرقم */
+  function addPageArrows() {
+    if ($("pageArrowPrev")) return;
+    [["pageArrowPrev","›","prevPageBtn","الصفحة السابقة"],["pageArrowNext","‹","nextPageBtn","الصفحة التالية"]].forEach(function (it) {
+      var b = document.createElement("button"); b.type = "button"; b.id = it[0];
+      b.className = "mushaf-side-arrow " + (it[0] === "pageArrowPrev" ? "prev" : "next");
+      b.textContent = it[1]; b.setAttribute("aria-label", it[3]);
+      b.addEventListener("click", function () { var t = $(it[2]); if (t) t.click(); });
+      document.body.appendChild(b);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addPageArrows);
+  else addPageArrows();
+
   /* ===== ضغط مطوّل على الآية: استماع ومشاركة وتفسير ===== */
   function addAyahLongPress() {
     if ($("ayahLongMenu")) return;

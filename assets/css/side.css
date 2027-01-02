@@ -450,3 +450,9 @@ body:has(#panel-quran.show) #quranFabWrap,body.mushaf-open #quranFabWrap{left:au
 body.mushaf-open .mushaf-side-arrow{display:flex!important;position:fixed!important;z-index:94;top:auto!important;bottom:calc(6px + env(safe-area-inset-bottom));transform:none;width:42px;height:42px;border-radius:50%;opacity:1;font-size:1.35rem}
 body.mushaf-open .mushaf-side-arrow.prev{left:auto!important;right:calc(50% + 42px)}
 body.mushaf-open .mushaf-side-arrow.next{left:calc(50% + 42px);right:auto!important}
+
+#quranFabMenu{position:absolute!important;top:52px!important;bottom:auto!important}
+body.mushaf-open .mushaf-svg,body.mushaf-open .mushaf-scan{transform:scale(1.08,1.02)}
+body:not(.mushaf-open) .mushaf-side-arrow{display:none!important}
+#rawdaInstall{bottom:calc(104px + env(safe-area-inset-bottom))!important}
+.rawda-install-hint{bottom:calc(164px + env(safe-area-inset-bottom))!important}
