@@ -389,3 +389,5 @@ body.mushaf-open .mushaf-foot{bottom:6px;left:auto;right:10px;transform:none}
 body.mushaf-open .mushaf-svg,body.mushaf-open .mushaf-scan{transform:scale(1.24,1.04)}
 body.mushaf-open #mushafSearchBtn,body.mushaf-open .surah-search{display:none!important}
 body.mushaf-open .mushaf-page{border:0}
+
+body.mushaf-open #searchAyahBtn{display:none!important}
