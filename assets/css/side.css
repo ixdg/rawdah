@@ -419,3 +419,6 @@ body.mushaf-open #quranFabWrap{left:50%;top:auto;bottom:calc(12px + env(safe-are
 #quranFabMenu{width:min(92vw,430px);left:12px;right:auto}
 #quranFabWrap.from-right #quranFabMenu{left:auto;right:12px}
 body.mushaf-open .mushaf-pill{display:inline-flex;align-items:center;justify-content:center;min-width:54px;height:30px;padding:0 14px;border-radius:999px;border:1px solid #c9a24a;background:#171208;color:#f7e7b4;font-weight:900;clip-path:none}
+
+body.mushaf-open #quranFabWrap{display:block!important;position:fixed!important;z-index:95!important;left:50%!important;right:auto!important;top:auto!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;transform:translateX(-50%)!important;width:54px;height:54px}
+#quranFab{display:flex!important;align-items:center;justify-content:center;visibility:visible!important;opacity:1!important}
