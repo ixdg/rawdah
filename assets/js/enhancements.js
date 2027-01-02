@@ -156,6 +156,23 @@
   else buildLiveButton();
 
 
+
+  /* ===== أسهم تقليب جانبية للمصحف ===== */
+  function addMushafArrows() {
+    var page = $("mushafPage");
+    if (!page || $("mushafArrowPrev")) return;
+    [["mushafArrowPrev","prev","›","الصفحة السابقة","prevPageBtn"],
+     ["mushafArrowNext","next","‹","الصفحة التالية","nextPageBtn"]].forEach(function (cfg) {
+      var b = document.createElement("button");
+      b.type = "button"; b.id = cfg[0]; b.className = "mushaf-side-arrow " + cfg[1];
+      b.textContent = cfg[2]; b.setAttribute("aria-label", cfg[3]);
+      b.addEventListener("click", function () { var t = $(cfg[4]); if (t) t.click(); });
+      page.appendChild(b);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addMushafArrows);
+  else addMushafArrows();
+
   /* ===== دليل المصحف لا يغطي الصفحة تلقائيًا ===== */
   function guardMushafGuide() {
     var guide = $("mushafGuide"), btn = $("mushafGuideBtn"), close = $("mushafGuideClose");

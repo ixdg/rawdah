@@ -316,3 +316,19 @@ body.mushaf-open .ayah-tools{z-index:40;visibility:visible;opacity:1}
 body.mushaf-open .site-footer,body.mushaf-open footer{display:none!important}
 body.mushaf-open .mushaf-audio{max-height:34dvh;overflow:auto;margin-bottom:86px}
 body.mushaf-open .audio-show-btn{margin-bottom:86px}
+
+/* تحسين الشريط وأزرار القرآن */
+.rawda-dock{padding:6px;bottom:calc(10px + env(safe-area-inset-bottom))}
+.rawda-dock button{min-height:50px;font-size:.7rem;gap:2px;padding:4px 1px}
+.rawda-dock svg{width:22px;height:22px}
+body.mushaf-open .wrap{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+body.mushaf-open .fs-show-btn{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;justify-content:center;transform:none}
+body.mushaf-open .fs-show-btn #fsShowLabel{display:none}
+body.mushaf-open .ayah-tools .rawda-btn{background:rgba(8,6,3,.92);border:1px solid rgba(232,201,122,.8);color:#F7E7B4;font-weight:900;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+body.mushaf-open .audio-show-btn{position:fixed;z-index:82;top:calc(10px + env(safe-area-inset-top));inset-inline-end:12px;margin:0;min-height:44px;padding:8px 14px;border-radius:999px;background:rgba(8,6,3,.9);border:1px solid rgba(232,201,122,.8);color:#F7E7B4;font-weight:900}
+body.mushaf-open .mushaf-audio{margin-bottom:76px}
+.mushaf-side-arrow{display:none}
+body.mushaf-open .mushaf-side-arrow{display:flex;position:absolute;z-index:45;top:50%;transform:translateY(-50%);width:42px;height:64px;align-items:center;justify-content:center;border-radius:999px;border:1px solid rgba(232,201,122,.75);background:rgba(8,6,3,.78);color:#F7E7B4;font-size:1.5rem;font-weight:900;cursor:pointer;backdrop-filter:blur(10px)}
+body.mushaf-open .mushaf-side-arrow.prev{right:-8px}
+body.mushaf-open .mushaf-side-arrow.next{left:-8px}
+body.mushaf-open .mushaf-foot{position:absolute;left:50%;transform:translateX(-50%);bottom:8px;z-index:44}
