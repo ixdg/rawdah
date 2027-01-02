@@ -440,3 +440,9 @@ body:has(#panel-quran.show) #quranFabWrap{display:block!important;position:fixed
 #ayahLongMenu button{min-width:66px;min-height:54px;border:1px solid rgba(232,201,122,.7);border-radius:14px;background:#0a0804;color:#f7e7b4;font:inherit;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}
 #ayahLongMenu span{font-size:1.25rem;line-height:1}
 #ayahLongMenu small{font-size:.72rem}
+
+#ayahLongMenu{display:none!important}
+body:has(#panel-quran.show) #quranFabWrap,body.mushaf-open #quranFabWrap{left:auto!important;right:104px!important;top:calc(6px + env(safe-area-inset-top))!important;bottom:auto!important;width:44px;height:44px}
+#quranFab{width:44px;height:44px;font-size:1.1rem}
+#quranFabMenu{left:auto;right:0;top:52px;transform:translateY(-8px) scale(.96)}
+#quranFabWrap.open #quranFabMenu{transform:none}

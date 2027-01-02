@@ -91,7 +91,8 @@
       more: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>'
     };
     var items = [
-      ["⌂","القائمة","__home"],["◐","الألوان والخط","mushafToolsBtn"]
+      ["⌂","القائمة","__home"],["♪","الاستماع","audioShowBtn"],["↗","المشاركة","ayahShareBtn"],
+      ["☰","التفسير","ayahTafsirBtn"],["◐","الألوان والخط","mushafToolsBtn"]
     ];
     var wrap = document.createElement("div"); wrap.id = "quranFabWrap";
     var menu = document.createElement("div"); menu.id = "quranFabMenu";
