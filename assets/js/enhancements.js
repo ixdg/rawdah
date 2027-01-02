@@ -131,6 +131,36 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", buildDock);
   else buildDock();
 
+
+  /* ===== تثبيت الموقع كتطبيق ===== */
+  function buildInstall() {
+    var standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    if (standalone || $("rawdaInstall")) return;
+    var deferred = null;
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.id = "rawdaInstall"; btn.className = "rawda-install";
+    btn.textContent = "📲 تثبيت روضة كتطبيق";
+    document.body.appendChild(btn);
+    var sheet = document.createElement("div");
+    sheet.className = "rawda-install-sheet"; sheet.hidden = true;
+    sheet.innerHTML = '<div class="rawda-install-card" role="dialog" aria-modal="true" aria-label="تثبيت روضة"><h2>تثبيت روضة كتطبيق</h2><ol><li>اضغط زر المشاركة في المتصفح.</li><li>اختر «إضافة إلى الشاشة الرئيسية».</li><li>اضغط «إضافة»، وستظهر روضة بأيقونتها كتطبيق.</li></ol><button type="button">حسنًا</button></div>';
+    document.body.appendChild(sheet);
+    sheet.querySelector("button").addEventListener("click", function () { sheet.hidden = true; });
+    sheet.addEventListener("click", function (ev) { if (ev.target === sheet) sheet.hidden = true; });
+    window.addEventListener("beforeinstallprompt", function (ev) { ev.preventDefault(); deferred = ev; });
+    window.addEventListener("appinstalled", function () { btn.hidden = true; sheet.hidden = true; });
+    btn.addEventListener("click", function () {
+      if (deferred) {
+        deferred.prompt();
+        deferred.userChoice.then(function () { deferred = null; });
+      } else {
+        sheet.hidden = false;
+      }
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", buildInstall);
+  else buildInstall();
+
   /* ===== 4) بحث موحّد ===== */
   var searchData = null, searchPromise = null;
   function loadSearchData() {

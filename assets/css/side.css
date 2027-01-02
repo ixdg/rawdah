@@ -258,3 +258,14 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 .rawda-dock button.active{background:rgba(0,0,0,.82);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
 .rawda-dock svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:420px){.rawda-dock{width:calc(100% - 16px);bottom:calc(10px + env(safe-area-inset-bottom))}.rawda-dock button{min-height:54px;font-size:.72rem}.rawda-dock svg{width:23px;height:23px}}
+
+/* زر تثبيت التطبيق */
+.rawda-install{position:fixed;z-index:81;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid rgba(232,201,122,.75);background:rgba(10,8,4,.82);color:#F7E7B4;font:inherit;font-weight:900;box-shadow:0 10px 28px rgba(0,0,0,.4);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);cursor:pointer}
+.rawda-install[hidden]{display:none!important}
+.rawda-install-sheet{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.72);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+.rawda-install-sheet[hidden]{display:none!important}
+.rawda-install-card{width:min(440px,100%);background:#0b0905;border:1px solid #C9A24A;border-radius:24px;padding:20px;color:#FFF8EA;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.rawda-install-card h2{margin:0 0 10px;color:#E8C97A;font-family:"Aref Ruqaa",serif}
+.rawda-install-card ol{text-align:right;line-height:2;font-weight:700;margin:8px 0 14px;padding-inline-start:24px}
+.rawda-install-card button{min-height:44px;padding:8px 22px;border-radius:999px;border:0;background:#C9A24A;color:#000;font:inherit;font-weight:900;cursor:pointer}
+@media(display-mode:standalone){.rawda-install{display:none!important}}
