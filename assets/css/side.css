@@ -460,3 +460,6 @@ body:not(.mushaf-open) .mushaf-side-arrow{display:none!important}
 #quranFabWrap.open .quran-fab-item{transform:none!important;opacity:1!important}
 #quranFabMenu{flex-direction:column!important}
 #rawdaInstall{position:static!important;display:block;margin:14px auto 110px;transform:none!important}
+
+#quranFabWrap #quranFabMenu,#quranFabWrap.from-right #quranFabMenu{transform:translateY(-8px) scale(.96)!important}
+#quranFabWrap.open #quranFabMenu,#quranFabWrap.from-right.open #quranFabMenu{transform:none!important}
