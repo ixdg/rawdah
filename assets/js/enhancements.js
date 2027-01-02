@@ -91,8 +91,7 @@
       more: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>'
     };
     var items = [
-      ["⌂","القائمة","__home"],["♪","الاستماع","audioShowBtn"],["↗","المشاركة","ayahShareBtn"],
-      ["☰","التفسير","ayahTafsirBtn"],["◐","الألوان والخط","mushafToolsBtn"]
+      ["⌂","القائمة","__home"],["◐","الألوان والخط","mushafToolsBtn"]
     ];
     var wrap = document.createElement("div"); wrap.id = "quranFabWrap";
     var menu = document.createElement("div"); menu.id = "quranFabMenu";
@@ -147,6 +146,46 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addQuranFab);
   else addQuranFab();
+
+
+  /* ===== ضغط مطوّل على الآية: استماع ومشاركة وتفسير ===== */
+  function addAyahLongPress() {
+    if ($("ayahLongMenu")) return;
+    var menu = document.createElement("div"); menu.id = "ayahLongMenu";
+    [["♪","الاستماع","audioShowBtn"],["↗","المشاركة","ayahShareBtn"],["☰","التفسير","ayahTafsirBtn"]].forEach(function (it) {
+      var b = document.createElement("button"); b.type = "button";
+      b.innerHTML = "<span>" + it[0] + "</span><small>" + it[1] + "</small>";
+      b.addEventListener("click", function () {
+        menu.classList.remove("open");
+        var t = $(it[2]); if (t) { t.hidden = false; t.click(); }
+      });
+      menu.appendChild(b);
+    });
+    document.body.appendChild(menu);
+    var timer = null, sx = 0, sy = 0;
+    document.addEventListener("pointerdown", function (e) {
+      if (!document.body.classList.contains("mushaf-open")) return;
+      if (!e.target.closest("#ayatList")) return;
+      sx = e.clientX; sy = e.clientY;
+      timer = setTimeout(function () {
+        menu.style.left = Math.max(10, Math.min(innerWidth - 230, sx - 110)) + "px";
+        menu.style.top = Math.max(70, sy - 92) + "px";
+        menu.classList.add("open");
+        if (navigator.vibrate) navigator.vibrate(18);
+      }, 550);
+    });
+    ["pointerup","pointercancel"].forEach(function (ev) {
+      document.addEventListener(ev, function () { clearTimeout(timer); });
+    });
+    document.addEventListener("pointermove", function (e) {
+      if (Math.abs(e.clientX - sx) + Math.abs(e.clientY - sy) > 12) clearTimeout(timer);
+    });
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest("#ayahLongMenu")) menu.classList.remove("open");
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addAyahLongPress);
+  else addAyahLongPress();
 
   /* ===== دليل المصحف لا يغطي الصفحة تلقائيًا ===== */
   function guardMushafGuide() {
