@@ -186,6 +186,58 @@
 
 
 
+
+  /* ألوان الآيات والخلفية وتكبير الخط على صفحة المصحف فعليًا */
+  function applyMushafVisual() {
+    var prefs = {};
+    try { prefs = JSON.parse(localStorage.getItem("rawdah-mushaf-visual") || "{}"); } catch (e) {}
+    var bg = prefs.bg || "#000000", verse = prefs.verse || "#FFFFFF", size = prefs.size || 1;
+    var light = ["#FBF5E6", "#FFFFFF"].indexOf(bg) >= 0;
+    var filters = {
+      "#FFFFFF": "invert(1) hue-rotate(180deg) contrast(1.05)",
+      "#E8C97A": "invert(1) sepia(1) saturate(3) hue-rotate(5deg) brightness(1.05)",
+      "#A8E6CF": "invert(1) sepia(1) saturate(2.2) hue-rotate(85deg)",
+      "#A7D8FF": "invert(1) sepia(1) saturate(2.4) hue-rotate(165deg)",
+      "#F7C6D9": "invert(1) sepia(1) saturate(2) hue-rotate(285deg)",
+      "#111111": "none",
+      "#3E2C1C": "sepia(.7) saturate(1.4) brightness(.75)"
+    };
+    var root = document.documentElement.style;
+    root.setProperty("--mushaf-filter", light ? (verse === "#111111" || verse === "#3E2C1C" ? filters[verse] : "none") : (filters[verse] || filters["#FFFFFF"]));
+    root.setProperty("--mushaf-bg", bg);
+    root.setProperty("--mushaf-scale", String(1.08 * size));
+    root.setProperty("--mushaf-scale-y", String(1.02 * size));
+    var page = $("mushafPage"); if (page) page.style.background = bg;
+  }
+  function saveMushafVisual(patch) {
+    var prefs = {};
+    try { prefs = JSON.parse(localStorage.getItem("rawdah-mushaf-visual") || "{}"); } catch (e) {}
+    Object.keys(patch).forEach(function (k) { prefs[k] = patch[k]; });
+    try { localStorage.setItem("rawdah-mushaf-visual", JSON.stringify(prefs)); } catch (e) {}
+    applyMushafVisual();
+  }
+  document.addEventListener("click", function (e) {
+    var vc = e.target.closest("[data-verse-color]");
+    if (vc) { saveMushafVisual({ verse: vc.getAttribute("data-verse-color") }); return; }
+    var bg = e.target.closest("[data-page-bg]");
+    if (bg) {
+      var light = ["#FBF5E6", "#FFFFFF"].indexOf(bg.getAttribute("data-page-bg")) >= 0;
+      saveMushafVisual({ bg: bg.getAttribute("data-page-bg"), verse: light ? "#111111" : "#FFFFFF" });
+      return;
+    }
+    if (e.target.closest("#fontUpBtn") || e.target.closest("#fontDownBtn")) {
+      var prefs = {};
+      try { prefs = JSON.parse(localStorage.getItem("rawdah-mushaf-visual") || "{}"); } catch (err) {}
+      var size = prefs.size || 1;
+      size = e.target.closest("#fontUpBtn") ? Math.min(1.35, size + 0.07) : Math.max(0.82, size - 0.07);
+      saveMushafVisual({ size: Math.round(size * 100) / 100 });
+      var label = $("mushafSizeLabel");
+      if (label) label.textContent = "حجم الخط: " + Math.round(size * 100) + "٪";
+    }
+  });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", applyMushafVisual);
+  else applyMushafVisual();
+
   /* إغلاق ألوان المصحف بزر إخفاء أو الضغط خارجها */
   function addColorsClose() {
     var s = $("mushafSettings"); if (!s || $("mushafSettingsClose")) return;

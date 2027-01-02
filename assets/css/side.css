@@ -466,3 +466,6 @@ body:not(.mushaf-open) .mushaf-side-arrow{display:none!important}
 
 body.mushaf-open #mushafSettings.open{display:block!important;visibility:visible!important;opacity:1!important}
 #mushafSettingsClose{float:left;margin:4px 0 8px;padding:7px 14px;border-radius:999px;border:1px solid #c9a24a;background:#171208;color:#f7e7b4;font:inherit;font-weight:900;cursor:pointer}
+
+body.mushaf-open .mushaf-svg,body.mushaf-open .mushaf-scan{filter:var(--mushaf-filter,invert(1) hue-rotate(180deg) contrast(1.05))!important;transform:scale(var(--mushaf-scale,1.08),var(--mushaf-scale-y,1.02))!important}
+body.mushaf-open .mushaf-page,body.mushaf-open #ayatList{background:var(--mushaf-bg,#000)!important}
