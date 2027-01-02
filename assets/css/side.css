@@ -432,3 +432,5 @@ body.mushaf-open #quranFabWrap{left:10px!important;top:45%!important;bottom:auto
 #quranFabWrap.from-right #quranFabMenu{left:auto;right:72px;transform:translateY(-50%) translateX(12px) scale(.96)}
 #quranFabWrap.from-right.open #quranFabMenu{transform:translateY(-50%)}
 .quran-fab-item{min-height:48px;min-width:132px;flex-direction:row;justify-content:flex-start;padding:8px 12px}
+
+body:has(#panel-quran.show) #quranFabWrap{display:block!important;position:fixed!important;z-index:96!important;left:10px!important;top:45%!important;bottom:auto!important;transform:none!important;width:54px;height:54px}
