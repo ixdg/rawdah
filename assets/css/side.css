@@ -469,3 +469,5 @@ body.mushaf-open #mushafSettings.open{display:block!important;visibility:visible
 
 body.mushaf-open .mushaf-svg,body.mushaf-open .mushaf-scan{filter:var(--mushaf-filter,invert(1) hue-rotate(180deg) contrast(1.05))!important;transform:scale(var(--mushaf-scale,1.08),var(--mushaf-scale-y,1.02))!important}
 body.mushaf-open .mushaf-page,body.mushaf-open #ayatList{background:var(--mushaf-bg,#000)!important}
+
+body.mushaf-open .mushaf-svg,body.mushaf-open .mushaf-scan{filter:none!important}
