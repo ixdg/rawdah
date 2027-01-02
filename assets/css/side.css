@@ -446,3 +446,7 @@ body:has(#panel-quran.show) #quranFabWrap,body.mushaf-open #quranFabWrap{left:au
 #quranFab{width:44px;height:44px;font-size:1.1rem}
 #quranFabMenu{left:auto;right:0;top:52px;transform:translateY(-8px) scale(.96)}
 #quranFabWrap.open #quranFabMenu{transform:none}
+
+body.mushaf-open .mushaf-side-arrow{display:flex!important;position:fixed!important;z-index:94;top:auto!important;bottom:calc(6px + env(safe-area-inset-bottom));transform:none;width:42px;height:42px;border-radius:50%;opacity:1;font-size:1.35rem}
+body.mushaf-open .mushaf-side-arrow.prev{left:auto!important;right:calc(50% + 42px)}
+body.mushaf-open .mushaf-side-arrow.next{left:calc(50% + 42px);right:auto!important}
