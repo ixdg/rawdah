@@ -90,7 +90,8 @@
       tv: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="m8 3 4 3 4-3"/>',
       more: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>'
     };
-    var items = [["home","الرئيسية"],["quran","القرآن"],["adhkar","الأذكار"],["prayer","الصلاة"],["tv","البث"],["more","المزيد"]];
+    var items = [
+      ["الرئيسية","__home"],["home","الرئيسية"],["quran","القرآن"],["adhkar","الأذكار"],["prayer","الصلاة"],["tv","البث"],["more","المزيد"]];
     var nav = document.createElement("nav");
     nav.id = "rawdaDock";
     nav.className = "rawda-dock";
@@ -178,6 +179,7 @@
   function addQuranFab() {
     if ($("quranFab")) return;
     var items = [
+      ["الرئيسية","__home"],
       ["بحث آية","searchAyahBtn"],["الاستماع","audioShowBtn"],["إخفاء","mushafHideBtn"],
       ["شاشة كاملة","mushafFullBtn"],["دليل","mushafGuideBtn"],["المزيد","mushafMoreBtn"],
       ["نسخ","ayahCopyBtn"],["مشاركة","ayahShareBtn"],["المفضلة","ayahFavBtn"],["التفسير","ayahTafsirBtn"],
@@ -191,14 +193,39 @@
       b.style.setProperty("--i", i);
       b.addEventListener("click", function () {
         wrap.classList.remove("open");
-        var t = $(it[1]); if (t) t.click();
+        setTimeout(function () {
+          if (it[1] === "__home") {
+            var home = document.querySelector('#rawdaDock button[data-mode="home"]');
+            if (home) home.click(); else location.hash = "";
+            return;
+          }
+          var t = $(it[1]);
+          if (t) { t.hidden = false; t.click(); }
+        }, 60);
       });
       menu.appendChild(b);
     });
     var fab = document.createElement("button");
     fab.type = "button"; fab.id = "quranFab"; fab.textContent = "☰";
     fab.setAttribute("aria-label", "أزرار القرآن");
-    fab.addEventListener("click", function () { wrap.classList.toggle("open"); });
+    var dragged = false;
+    fab.addEventListener("click", function () { if (!dragged) wrap.classList.toggle("open"); dragged = false; });
+    fab.addEventListener("pointerdown", function (e) {
+      var sx = e.clientX, sy = e.clientY, r = wrap.getBoundingClientRect(), moved = false;
+      function move(ev) {
+        if (Math.abs(ev.clientX - sx) + Math.abs(ev.clientY - sy) > 8) moved = true;
+        if (!moved) return;
+        wrap.style.left = Math.max(4, Math.min(innerWidth - 58, r.left + ev.clientX - sx)) + "px";
+        wrap.style.top = Math.max(4, Math.min(innerHeight - 58, r.top + ev.clientY - sy)) + "px";
+        wrap.style.bottom = "auto";
+      }
+      function up() {
+        removeEventListener("pointermove", move); removeEventListener("pointerup", up);
+        if (moved) { dragged = true; var rr = wrap.getBoundingClientRect();
+          wrap.style.left = (rr.left + 27 < innerWidth / 2 ? 10 : innerWidth - 64) + "px"; }
+      }
+      addEventListener("pointermove", move); addEventListener("pointerup", up);
+    });
     wrap.appendChild(menu); wrap.appendChild(fab);
     document.body.appendChild(wrap);
   }
