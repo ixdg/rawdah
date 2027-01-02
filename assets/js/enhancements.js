@@ -173,6 +173,38 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addMushafArrows);
   else addMushafArrows();
 
+
+  /* ===== زر دائري واحد لكل أزرار القرآن ===== */
+  function addQuranFab() {
+    if ($("quranFab")) return;
+    var items = [
+      ["بحث آية","searchAyahBtn"],["الاستماع","audioShowBtn"],["إخفاء","mushafHideBtn"],
+      ["شاشة كاملة","mushafFullBtn"],["دليل","mushafGuideBtn"],["المزيد","mushafMoreBtn"],
+      ["نسخ","ayahCopyBtn"],["مشاركة","ayahShareBtn"],["المفضلة","ayahFavBtn"],["التفسير","ayahTafsirBtn"],
+      ["السابقة","prevPageBtn"],["التالية","nextPageBtn"]
+    ];
+    var wrap = document.createElement("div"); wrap.id = "quranFabWrap";
+    var menu = document.createElement("div"); menu.id = "quranFabMenu";
+    items.forEach(function (it, i) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "quran-fab-item"; b.textContent = it[0];
+      b.style.setProperty("--i", i);
+      b.addEventListener("click", function () {
+        wrap.classList.remove("open");
+        var t = $(it[1]); if (t) t.click();
+      });
+      menu.appendChild(b);
+    });
+    var fab = document.createElement("button");
+    fab.type = "button"; fab.id = "quranFab"; fab.textContent = "☰";
+    fab.setAttribute("aria-label", "أزرار القرآن");
+    fab.addEventListener("click", function () { wrap.classList.toggle("open"); });
+    wrap.appendChild(menu); wrap.appendChild(fab);
+    document.body.appendChild(wrap);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addQuranFab);
+  else addQuranFab();
+
   /* ===== دليل المصحف لا يغطي الصفحة تلقائيًا ===== */
   function guardMushafGuide() {
     var guide = $("mushafGuide"), btn = $("mushafGuideBtn"), close = $("mushafGuideClose");
