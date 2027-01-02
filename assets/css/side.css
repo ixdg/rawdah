@@ -269,3 +269,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 .rawda-install-card ol{text-align:right;line-height:2;font-weight:700;margin:8px 0 14px;padding-inline-start:24px}
 .rawda-install-card button{min-height:44px;padding:8px 22px;border-radius:999px;border:0;background:#C9A24A;color:#000;font:inherit;font-weight:900;cursor:pointer}
 @media(display-mode:standalone){.rawda-install{display:none!important}}
+
+/* حذف بطاقات الأذكار الكبيرة المكررة وتوحيد الخط عدا القرآن */
+#adhkarCats{display:none!important}
+body *:not(#panel-quran, #panel-quran *, .ayah, .ayah *, .search-result .r-text){font-family:"Baloo Bhaijaan 2",system-ui,sans-serif!important}
