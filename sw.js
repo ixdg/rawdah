@@ -1,7 +1,7 @@
 /* رَوْضَةٌ — عامل الخدمة: الهيكل الخفيف أولًا، والصوت والبيانات عند الطلب */
 "use strict";
 
-var CACHE_NAME = "rawda-github-root-v46";
+var CACHE_NAME = "rawda-github-root-v47";
 var QCF_CACHE = "mishkah-qcf-v1";
 var MUSHAF_IMG_CACHE = "mishkah-mushaf-img-v1";
 var DATA_CACHE = "rawda-side-data-v1";
@@ -200,9 +200,12 @@ async function handleSameOrigin(request) {
   var cache = await caches.open(CACHE_NAME);
   var key = url.pathname;
   var cached = (await cache.match(key)) || (await cache.match(request));
-  if (cached && /\.(js|css)$/.test(url.pathname)) {
-    fetch(request).then(function (res) { if (res && res.ok) putInCache(cache, key, res); }).catch(function () {});
-    return cached;
+  if (/\.(js|css|html)$/.test(url.pathname)) {
+    try {
+      var fresh = await fetch(request, { cache: "no-cache" });
+      if (fresh && fresh.ok) await putInCache(cache, key, fresh);
+      return fresh;
+    } catch (err) { if (cached) return cached; throw err; }
   }
   if (cached) return cached;
   try {
