@@ -375,3 +375,13 @@ body.mushaf-open #mushafGuideBtn,body.mushaf-open #mushafFullBtn,body.mushaf-ope
 body.mushaf-open .audio-show-btn{top:calc(6px + env(safe-area-inset-top));padding:6px 12px;min-height:40px;font-size:.9rem}
 .rawda-dock button{min-height:46px}
 .rawda-dock svg{width:20px;height:20px}
+
+/* المصحف مثل الصورة المرجعية: أسود كامل الشاشة */
+body.mushaf-open{background:#000}
+body.mushaf-open .wrap{padding:6px 10px calc(10px + env(safe-area-inset-bottom))}
+body.mushaf-open .rawda-dock,body.mushaf-open .ayah-tools,body.mushaf-open .mushaf-side-arrow,body.mushaf-open .audio-show-btn{display:none!important}
+body.mushaf-open .mushaf-tools,body.mushaf-open .mushaf-toolbar .mushaf-tools-btn{display:none!important}
+body.mushaf-open .mushaf-page-stage{padding:0}
+body.mushaf-open .mushaf-page{background:#000;border-radius:0}
+body.mushaf-open .mushaf-svg,body.mushaf-open .mushaf-scan{filter:invert(1) hue-rotate(180deg) contrast(1.05)}
+body.mushaf-open .mushaf-foot{bottom:6px;left:auto;right:10px;transform:none}
