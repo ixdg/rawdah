@@ -456,3 +456,7 @@ body.mushaf-open .mushaf-svg,body.mushaf-open .mushaf-scan{transform:scale(1.08,
 body:not(.mushaf-open) .mushaf-side-arrow{display:none!important}
 #rawdaInstall{bottom:calc(104px + env(safe-area-inset-bottom))!important}
 .rawda-install-hint{bottom:calc(164px + env(safe-area-inset-bottom))!important}
+
+#quranFabWrap.open .quran-fab-item{transform:none!important;opacity:1!important}
+#quranFabMenu{flex-direction:column!important}
+#rawdaInstall{position:static!important;display:block;margin:14px auto 110px;transform:none!important}
