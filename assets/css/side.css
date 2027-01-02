@@ -463,3 +463,6 @@ body:not(.mushaf-open) .mushaf-side-arrow{display:none!important}
 
 #quranFabWrap #quranFabMenu,#quranFabWrap.from-right #quranFabMenu{transform:translateY(-8px) scale(.96)!important}
 #quranFabWrap.open #quranFabMenu,#quranFabWrap.from-right.open #quranFabMenu{transform:none!important}
+
+body.mushaf-open #mushafSettings.open{display:block!important;visibility:visible!important;opacity:1!important}
+#mushafSettingsClose{float:left;margin:4px 0 8px;padding:7px 14px;border-radius:999px;border:1px solid #c9a24a;background:#171208;color:#f7e7b4;font:inherit;font-weight:900;cursor:pointer}

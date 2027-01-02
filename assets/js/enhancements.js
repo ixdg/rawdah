@@ -122,7 +122,7 @@
     if ($("quranFab")) return;
     var items = [
       ["⌂","القائمة","__home"],["♪","الاستماع","audioShowBtn"],["↗","المشاركة","ayahShareBtn"],
-      ["☰","التفسير","ayahTafsirBtn"],["◐","الألوان والخط","mushafToolsBtn"]
+      ["☰","التفسير","ayahTafsirBtn"],["◐","الألوان والخط","__colors"]
     ];
     var wrap = document.createElement("div"); wrap.id = "quranFabWrap";
     var menu = document.createElement("div"); menu.id = "quranFabMenu";
@@ -136,6 +136,11 @@
           if (it[2] === "__home") {
             var home = document.querySelector('#rawdaDock button[data-mode="home"]');
             if (home) home.click(); else location.hash = "";
+            return;
+          }
+          if (it[2] === "__colors") {
+            var s = $("mushafSettings");
+            if (s) { s.hidden = !s.hidden; s.classList.toggle("open", !s.hidden); }
             return;
           }
           var t = $(it[2]);
@@ -179,6 +184,23 @@
   else addQuranFab();
 
 
+
+
+  /* إغلاق ألوان المصحف بزر إخفاء أو الضغط خارجها */
+  function addColorsClose() {
+    var s = $("mushafSettings"); if (!s || $("mushafSettingsClose")) return;
+    var b = document.createElement("button"); b.type = "button"; b.id = "mushafSettingsClose";
+    b.textContent = "✕ إخفاء"; b.setAttribute("aria-label", "إخفاء ألوان المصحف");
+    b.addEventListener("click", function () { s.hidden = true; s.classList.remove("open"); });
+    s.insertBefore(b, s.firstChild);
+    document.addEventListener("click", function (e) {
+      if (!s.hidden && !e.target.closest("#mushafSettings") && !e.target.closest("#quranFabWrap")) {
+        s.hidden = true; s.classList.remove("open");
+      }
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addColorsClose);
+  else addColorsClose();
 
   /* سهما تقليب أسفل الصفحة بجانب الرقم */
   function addPageArrows() {
