@@ -340,3 +340,6 @@ body.mushaf-open .mushaf-side-arrow.prev{right:6px}
 body.mushaf-open .mushaf-side-arrow.next{left:6px}
 body.mushaf-open .mushaf-audio{margin-bottom:92px}
 body.mushaf-open .mushaf-page-stage{padding-bottom:118px}
+
+body.mushaf-open .audio-show-btn{right:auto;left:50%;transform:translateX(-50%)}
+body.mushaf-open .mushaf-page{width:min(100%,calc((100dvh - 315px)*.72))}
