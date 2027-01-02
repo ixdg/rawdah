@@ -87,9 +87,10 @@
       quran: '<path d="M5 3h13a1 1 0 0 1 1 1v16H6a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1Z"/><path d="M4 18a2 2 0 0 1 2-2h13"/><path d="M9 7h6"/>',
       adhkar: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/>',
       prayer: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+      tv: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="m8 3 4 3 4-3"/>',
       more: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>'
     };
-    var items = [["home","الرئيسية"],["quran","القرآن"],["adhkar","الأذكار"],["prayer","الصلاة"],["more","المزيد"]];
+    var items = [["home","الرئيسية"],["quran","القرآن"],["adhkar","الأذكار"],["prayer","الصلاة"],["tv","البث"],["more","المزيد"]];
     var nav = document.createElement("nav");
     nav.id = "rawdaDock";
     nav.className = "rawda-dock";
@@ -131,6 +132,28 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", buildDock);
   else buildDock();
 
+
+
+  /* ===== زر مباشر للبث ===== */
+  function buildLiveButton() {
+    var stage = document.querySelector("#panel-tv .tv-stage");
+    var video = $("tvVideo");
+    if (!stage || !video || $("tvLiveBtn")) return;
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.id = "tvLiveBtn"; btn.className = "tv-live-btn";
+    btn.textContent = "🔴 مباشر";
+    btn.setAttribute("aria-label", "العودة إلى البث المباشر");
+    stage.appendChild(btn);
+    btn.addEventListener("click", function () {
+      try {
+        if (video.seekable && video.seekable.length) video.currentTime = Math.max(0, video.seekable.end(video.seekable.length - 1) - 1);
+        else if (isFinite(video.duration)) video.currentTime = Math.max(0, video.duration - 1);
+      } catch (e) {}
+      var p = video.play(); if (p && p.catch) p.catch(function () {});
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", buildLiveButton);
+  else buildLiveButton();
 
   /* ===== تثبيت الموقع كتطبيق ===== */
   function buildInstall() {
